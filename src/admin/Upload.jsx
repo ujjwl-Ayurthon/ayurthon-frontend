@@ -299,8 +299,8 @@ export default function Upload() {
             return (
               <div key={i} style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '14px', marginBottom: '10px' }}>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '6px' }}>
-                  <span className="badge" style={{ background: '#E8F4FD', color: '#1565C0' }}>Q{i + 1}</span>
-                  <span className="badge" style={{ background: '#FFF3CD', color: '#856404' }}>{q.type}</span>
+                  <span className="badge" style={{ background: '#E8EDF4', color: '#2B4C7E' }}>Q{i + 1}</span>
+                  <span className="badge" style={{ background: '#FBF1D9', color: '#7A5408' }}>{q.type}</span>
                 </div>
                 <p className="deva" style={{ marginBottom: '8px', fontSize: '0.92rem' }}>{q.text}</p>
                 {q.options && Object.entries(q.options).map(function(entry) {
@@ -394,11 +394,11 @@ export default function Upload() {
                 </div>
                 <textarea
                   className="form-control"
-                  style={{ minHeight: '220px', fontSize: '0.78rem', fontFamily: 'monospace', lineHeight: '1.6', background: '#1A1A2E', color: '#E0E0E0', border: '1px solid #444' }}
+                  style={{ minHeight: '220px', fontSize: '0.78rem', fontFamily: 'monospace', lineHeight: '1.6', background: '#141A18', color: '#D9D3C3', border: '1px solid #4A524F' }}
                   value={generatedPrompt}
                   readOnly
                 />
-                <div style={{ marginTop: '10px', padding: '10px', background: 'var(--saffron-light)', borderRadius: '8px', fontSize: '0.82rem', color: '#856404' }}>
+                <div style={{ marginTop: '10px', padding: '10px', background: 'var(--saffron-light)', borderRadius: '8px', fontSize: '0.82rem', color: '#7A5408' }}>
                   💡 Yeh prompt copy karo → NotebookLM / Gemini mein paste karo → generated questions copy karke Upload box mein paste karo → Parse & Save!
                 </div>
               </div>

@@ -57,7 +57,7 @@ function extractArray(data, keys) {
 
 function GlassCard(props) {
   return (
-    <div style={Object.assign({ background: "rgba(255,255,255,0.72)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.62)", borderRadius: "18px", boxShadow: "0 8px 32px rgba(15,23,42,0.07)", padding: "24px" }, props.style || {})}>
+    <div style={Object.assign({ background: "#FFFFFF", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", border: "1px solid #D9D3C3", borderRadius: "8px", boxShadow: "0 8px 32px rgba(20,26,24,0.07)", padding: "24px" }, props.style || {})}>
       {props.children}
     </div>
   );
@@ -91,23 +91,23 @@ function ResetPasswordModal(props) {
   }
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.55)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, padding: "24px" }}>
-      <div style={{ background: "rgba(255,255,255,0.96)", borderRadius: "22px", boxShadow: "0 32px 80px rgba(15,23,42,0.18)", padding: "32px", width: "100%", maxWidth: "400px", position: "relative" }}>
-        <button onClick={onClose} style={{ position: "absolute", top: "16px", right: "16px", background: "rgba(241,245,249,0.80)", border: "none", borderRadius: "8px", width: "32px", height: "32px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#64748b" }}><X size={16} /></button>
+    <div style={{ position: "fixed", inset: 0, background: "rgba(20,26,24,0.55)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, padding: "24px" }}>
+      <div style={{ background: "#FFFFFF", borderRadius: "8px", boxShadow: "0 32px 80px rgba(20,26,24,0.18)", padding: "32px", width: "100%", maxWidth: "400px", position: "relative" }}>
+        <button onClick={onClose} style={{ position: "absolute", top: "16px", right: "16px", background: "rgba(242,238,226,0.80)", border: "none", borderRadius: "8px", width: "32px", height: "32px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#4A524F" }}><X size={16} /></button>
         <div style={{ marginBottom: "24px" }}>
-          <div style={{ width: "48px", height: "48px", borderRadius: "14px", background: "rgba(212,175,55,0.12)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "14px" }}><RefreshCw size={22} color="#92700a" /></div>
-          <h2 style={{ fontFamily: "Georgia,serif", fontSize: "18px", fontWeight: "700", color: "#0f172a", margin: "0 0 6px" }}>Reset Password</h2>
-          <p style={{ fontSize: "13px", color: "#64748b", margin: "0" }}>Student: <strong>@{student.telegram_username}</strong> ({student.name || "—"})</p>
+          <div style={{ width: "48px", height: "48px", borderRadius: "6px", background: "rgba(227,165,43,0.12)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "14px" }}><RefreshCw size={22} color="#7A5408" /></div>
+          <h2 style={{ fontFamily: "'Eczar',Georgia,serif", fontSize: "18px", fontWeight: "700", color: "#141A18", margin: "0 0 6px" }}>Reset Password</h2>
+          <p style={{ fontSize: "13px", color: "#4A524F", margin: "0" }}>Student: <strong>@{student.telegram_username}</strong> ({student.name || "—"})</p>
         </div>
         {!result ? (
           <>
-            <div style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.22)", borderRadius: "12px", padding: "12px 16px", marginBottom: "24px" }}>
-              <p style={{ fontSize: "12px", color: "#92400e", margin: "0", lineHeight: "1.6" }}>Ek random password generate hoga. Purana password turant invalid ho jaega.</p>
+            <div style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.22)", borderRadius: "5px", padding: "12px 16px", marginBottom: "24px" }}>
+              <p style={{ fontSize: "12px", color: "#7A5408", margin: "0", lineHeight: "1.6" }}>Ek random password generate hoga. Purana password turant invalid ho jaega.</p>
             </div>
-            {error && <div style={{ background: "rgba(225,29,72,0.08)", border: "1px solid rgba(225,29,72,0.18)", borderRadius: "10px", padding: "10px 14px", color: "#be123c", fontSize: "13px", marginBottom: "16px" }}>{error}</div>}
+            {error && <div style={{ background: "rgba(168,30,30,0.08)", border: "1px solid rgba(168,30,30,0.18)", borderRadius: "4px", padding: "10px 14px", color: "#A81E1E", fontSize: "13px", marginBottom: "16px" }}>{error}</div>}
             <div style={{ display: "flex", gap: "10px" }}>
-              <button onClick={onClose} style={{ flex: 1, padding: "12px", borderRadius: "11px", border: "1.5px solid #e2e8f0", background: "transparent", color: "#475569", fontSize: "14px", fontWeight: "600", cursor: "pointer" }}>Cancel</button>
-              <button onClick={handleReset} disabled={loading} style={{ flex: 1, padding: "12px", borderRadius: "11px", border: "none", background: loading ? "#94a3b8" : "linear-gradient(135deg,#D4AF37,#b8941f)", color: "#0f172a", fontSize: "14px", fontWeight: "700", cursor: loading ? "not-allowed" : "pointer" }}>
+              <button onClick={onClose} style={{ flex: 1, padding: "12px", borderRadius: "4px", border: "1.5px solid #D9D3C3", background: "transparent", color: "#4A524F", fontSize: "14px", fontWeight: "600", cursor: "pointer" }}>Cancel</button>
+              <button onClick={handleReset} disabled={loading} style={{ flex: 1, padding: "12px", borderRadius: "4px", border: "none", background: loading ? "#8A8F84" : "linear-gradient(135deg,#E3A52B,#C48A1A)", color: "#141A18", fontSize: "14px", fontWeight: "700", cursor: loading ? "not-allowed" : "pointer" }}>
                 {loading ? "Generating..." : "Generate Password"}
               </button>
             </div>
@@ -115,15 +115,15 @@ function ResetPasswordModal(props) {
         ) : (
           <>
             <div style={{ textAlign: "center", marginBottom: "20px" }}>
-              <CheckCircle size={32} color="#0D9488" style={{ marginBottom: "10px" }} />
-              <p style={{ fontSize: "14px", color: "#475569", margin: "0" }}>Password reset ho gaya! Student ko share karo:</p>
+              <CheckCircle size={32} color="#1D4F47" style={{ marginBottom: "10px" }} />
+              <p style={{ fontSize: "14px", color: "#4A524F", margin: "0" }}>Password reset ho gaya! Student ko share karo:</p>
             </div>
-            <div style={{ background: "rgba(13,148,136,0.06)", border: "1.5px solid rgba(13,148,136,0.22)", borderRadius: "12px", padding: "16px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "12px" }}>
-              <span style={{ fontFamily: "monospace", fontSize: "18px", fontWeight: "700", color: "#0f172a", letterSpacing: "2px", flex: 1 }}>{showPass ? result : "•".repeat(result.length)}</span>
-              <button onClick={function () { setShowPass(!showPass); }} style={{ background: "rgba(241,245,249,0.80)", border: "none", borderRadius: "8px", width: "32px", height: "32px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#64748b" }}>{showPass ? <EyeOff size={15} /> : <Eye size={15} />}</button>
-              <button onClick={handleCopy} style={{ background: copied ? "rgba(13,148,136,0.12)" : "rgba(241,245,249,0.80)", border: "none", borderRadius: "8px", width: "32px", height: "32px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: copied ? "#0D9488" : "#64748b" }}>{copied ? <CheckCircle size={15} /> : <Copy size={15} />}</button>
+            <div style={{ background: "rgba(29,79,71,0.06)", border: "1.5px solid rgba(29,79,71,0.22)", borderRadius: "5px", padding: "16px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "12px" }}>
+              <span style={{ fontFamily: "monospace", fontSize: "18px", fontWeight: "700", color: "#141A18", letterSpacing: "2px", flex: 1 }}>{showPass ? result : "•".repeat(result.length)}</span>
+              <button onClick={function () { setShowPass(!showPass); }} style={{ background: "rgba(242,238,226,0.80)", border: "none", borderRadius: "8px", width: "32px", height: "32px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#4A524F" }}>{showPass ? <EyeOff size={15} /> : <Eye size={15} />}</button>
+              <button onClick={handleCopy} style={{ background: copied ? "rgba(29,79,71,0.12)" : "rgba(242,238,226,0.80)", border: "none", borderRadius: "8px", width: "32px", height: "32px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: copied ? "#1D4F47" : "#4A524F" }}>{copied ? <CheckCircle size={15} /> : <Copy size={15} />}</button>
             </div>
-            <button onClick={onClose} style={{ width: "100%", padding: "12px", borderRadius: "11px", border: "none", background: "linear-gradient(135deg,#0D9488,#0f766e)", color: "white", fontSize: "14px", fontWeight: "700", cursor: "pointer" }}>Done</button>
+            <button onClick={onClose} style={{ width: "100%", padding: "12px", borderRadius: "4px", border: "none", background: "#1D4F47", color: "white", fontSize: "14px", fontWeight: "700", cursor: "pointer" }}>Done</button>
           </>
         )}
       </div>
@@ -157,22 +157,22 @@ function StudentManagement() {
     return (s.name || "").toLowerCase().includes(q) || (s.telegram_username || "").toLowerCase().includes(q);
   });
 
-  var th = { padding: "10px 14px", textAlign: "left", fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", borderBottom: "1px solid rgba(226,232,240,0.80)", background: "rgba(248,250,252,0.60)", whiteSpace: "nowrap" };
-  var td = { padding: "12px 14px", fontSize: "13px", color: "#0f172a", borderBottom: "1px solid rgba(226,232,240,0.50)", verticalAlign: "middle" };
+  var th = { padding: "10px 14px", textAlign: "left", fontSize: "11px", fontWeight: "700", color: "#4A524F", textTransform: "uppercase", borderBottom: "1px solid rgba(217,211,195,0.80)", background: "rgba(248,250,252,0.60)", whiteSpace: "nowrap" };
+  var td = { padding: "12px 14px", fontSize: "13px", color: "#141A18", borderBottom: "1px solid rgba(217,211,195,0.50)", verticalAlign: "middle" };
 
   return (
     <GlassCard style={{ padding: "0", overflow: "hidden" }}>
-      <div style={{ padding: "20px 24px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", flexWrap: "wrap", borderBottom: "1px solid rgba(226,232,240,0.60)" }}>
+      <div style={{ padding: "20px 24px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", flexWrap: "wrap", borderBottom: "1px solid rgba(217,211,195,0.60)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <div style={{ width: "38px", height: "38px", borderRadius: "10px", background: "rgba(13,148,136,0.10)", display: "flex", alignItems: "center", justifyContent: "center" }}><Users size={18} color="#0D9488" /></div>
-          <div><div style={{ fontFamily: "Georgia,serif", fontSize: "16px", fontWeight: "700", color: "#0f172a" }}>Student Management</div><div style={{ fontSize: "11px", color: "#64748b" }}>{loading ? "Loading..." : students.length + " students"}</div></div>
+          <div style={{ width: "38px", height: "38px", borderRadius: "4px", background: "rgba(29,79,71,0.10)", display: "flex", alignItems: "center", justifyContent: "center" }}><Users size={18} color="#1D4F47" /></div>
+          <div><div style={{ fontFamily: "'Eczar',Georgia,serif", fontSize: "16px", fontWeight: "700", color: "#141A18" }}>Student Management</div><div style={{ fontSize: "11px", color: "#4A524F" }}>{loading ? "Loading..." : students.length + " students"}</div></div>
         </div>
         <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
           <div style={{ position: "relative" }}>
-            <Search size={14} style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)", color: "#94a3b8", pointerEvents: "none" }} />
-            <input value={search} onChange={function (e) { setSearch(e.target.value); }} placeholder="Name ya username..." style={{ paddingLeft: "34px", paddingRight: "12px", paddingTop: "9px", paddingBottom: "9px", borderRadius: "10px", border: "1.5px solid rgba(226,232,240,0.80)", background: "rgba(248,250,252,0.70)", fontSize: "13px", color: "#0f172a", outline: "none", width: "180px", boxSizing: "border-box" }} />
+            <Search size={14} style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)", color: "#8A8F84", pointerEvents: "none" }} />
+            <input value={search} onChange={function (e) { setSearch(e.target.value); }} placeholder="Name ya username..." style={{ paddingLeft: "34px", paddingRight: "12px", paddingTop: "9px", paddingBottom: "9px", borderRadius: "4px", border: "1.5px solid rgba(217,211,195,0.80)", background: "rgba(248,250,252,0.70)", fontSize: "13px", color: "#141A18", outline: "none", width: "180px", boxSizing: "border-box" }} />
           </div>
-          <button onClick={fetchStudents} disabled={loading} style={{ display: "flex", alignItems: "center", gap: "6px", padding: "9px 14px", borderRadius: "10px", border: "1.5px solid rgba(13,148,136,0.22)", background: "rgba(13,148,136,0.07)", color: "#0D9488", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>
+          <button onClick={fetchStudents} disabled={loading} style={{ display: "flex", alignItems: "center", gap: "6px", padding: "9px 14px", borderRadius: "4px", border: "1.5px solid rgba(29,79,71,0.22)", background: "rgba(29,79,71,0.07)", color: "#1D4F47", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>
             <RefreshCw size={14} style={{ animation: loading ? "spin 1s linear infinite" : "none" }} /> Refresh
           </button>
         </div>
@@ -180,17 +180,17 @@ function StudentManagement() {
 
       {loading ? (
         <div style={{ padding: "56px", textAlign: "center" }}>
-          <RefreshCw size={28} color="#0D9488" style={{ animation: "spin 1s linear infinite", marginBottom: "14px" }} />
-          <div style={{ color: "#64748b", fontSize: "14px" }}>Students load ho rahe hain...</div>
+          <RefreshCw size={28} color="#1D4F47" style={{ animation: "spin 1s linear infinite", marginBottom: "14px" }} />
+          <div style={{ color: "#4A524F", fontSize: "14px" }}>Students load ho rahe hain...</div>
         </div>
       ) : error ? (
         <div style={{ padding: "40px", textAlign: "center" }}>
-          <AlertTriangle size={28} color="#d97706" style={{ marginBottom: "12px" }} />
-          <div style={{ padding: "12px 16px", borderRadius: "12px", marginBottom: "16px", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.25)", color: "#92400e", fontSize: "13px" }}>{error}</div>
-          <button onClick={fetchStudents} style={{ padding: "9px 22px", borderRadius: "9px", border: "none", background: "linear-gradient(135deg,#0D9488,#0f766e)", color: "white", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>Retry</button>
+          <AlertTriangle size={28} color="#9A6A0E" style={{ marginBottom: "12px" }} />
+          <div style={{ padding: "12px 16px", borderRadius: "5px", marginBottom: "16px", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.25)", color: "#7A5408", fontSize: "13px" }}>{error}</div>
+          <button onClick={fetchStudents} style={{ padding: "9px 22px", borderRadius: "4px", border: "none", background: "#1D4F47", color: "white", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>Retry</button>
         </div>
       ) : filtered.length === 0 ? (
-        <div style={{ padding: "56px", textAlign: "center", color: "#94a3b8", fontSize: "14px" }}>{search ? "Koi result nahi mila." : "Abhi tak koi student register nahi hua."}</div>
+        <div style={{ padding: "56px", textAlign: "center", color: "#8A8F84", fontSize: "14px" }}>{search ? "Koi result nahi mila." : "Abhi tak koi student register nahi hua."}</div>
       ) : (
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "600px" }}>
@@ -200,14 +200,14 @@ function StudentManagement() {
                 var attempts = Array.isArray(s.attempts) ? s.attempts.length : (s.attempts || 0);
                 var active = s.is_active !== false;
                 return (
-                  <tr key={s._id || idx} onMouseEnter={function (e) { e.currentTarget.style.background = "rgba(13,148,136,0.03)"; }} onMouseLeave={function (e) { e.currentTarget.style.background = "transparent"; }}>
-                    <td style={Object.assign({}, td, { color: "#94a3b8", fontWeight: "600" })}>{idx + 1}</td>
-                    <td style={td}><div style={{ display: "flex", alignItems: "center", gap: "10px" }}><div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "linear-gradient(135deg,#0D9488,#D4AF37)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "700", fontSize: "13px" }}>{(s.name || "?").charAt(0).toUpperCase()}</div><span style={{ fontWeight: "600" }}>{s.name || "—"}</span></div></td>
-                    <td style={td}><span style={{ fontFamily: "monospace", background: "rgba(13,148,136,0.08)", color: "#0D9488", padding: "3px 8px", borderRadius: "6px", fontSize: "12px", fontWeight: "600" }}>@{s.telegram_username}</span></td>
-                    <td style={Object.assign({}, td, { color: "#64748b" })}>{formatDate(s.createdAt)}</td>
+                  <tr key={s._id || idx} onMouseEnter={function (e) { e.currentTarget.style.background = "rgba(29,79,71,0.03)"; }} onMouseLeave={function (e) { e.currentTarget.style.background = "transparent"; }}>
+                    <td style={Object.assign({}, td, { color: "#8A8F84", fontWeight: "600" })}>{idx + 1}</td>
+                    <td style={td}><div style={{ display: "flex", alignItems: "center", gap: "10px" }}><div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "linear-gradient(135deg,#1D4F47,#E3A52B)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "700", fontSize: "13px" }}>{(s.name || "?").charAt(0).toUpperCase()}</div><span style={{ fontWeight: "600" }}>{s.name || "—"}</span></div></td>
+                    <td style={td}><span style={{ fontFamily: "monospace", background: "rgba(29,79,71,0.08)", color: "#1D4F47", padding: "3px 8px", borderRadius: "6px", fontSize: "12px", fontWeight: "600" }}>@{s.telegram_username}</span></td>
+                    <td style={Object.assign({}, td, { color: "#4A524F" })}>{formatDate(s.createdAt)}</td>
                     <td style={Object.assign({}, td, { fontWeight: "700" })}>{attempts}</td>
-                    <td style={td}><span style={{ display: "inline-block", padding: "3px 10px", borderRadius: "99px", fontSize: "11px", fontWeight: "700", background: active ? "rgba(13,148,136,0.10)" : "rgba(225,29,72,0.08)", color: active ? "#0D9488" : "#be123c", border: "1px solid " + (active ? "rgba(13,148,136,0.22)" : "rgba(225,29,72,0.18)") }}>{active ? "Active" : "Inactive"}</span></td>
-                    <td style={Object.assign({}, td, { textAlign: "center" })}><button onClick={function () { setResetSt(s); }} style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "7px 12px", borderRadius: "8px", border: "1.5px solid rgba(212,175,55,0.30)", background: "rgba(212,175,55,0.08)", color: "#92700a", fontSize: "12px", fontWeight: "700", cursor: "pointer" }}><RefreshCw size={12} /> Reset</button></td>
+                    <td style={td}><span style={{ display: "inline-block", padding: "3px 10px", borderRadius: "3px", fontSize: "11px", fontWeight: "700", background: active ? "rgba(29,79,71,0.10)" : "rgba(168,30,30,0.08)", color: active ? "#1D4F47" : "#A81E1E", border: "1px solid " + (active ? "rgba(29,79,71,0.22)" : "rgba(168,30,30,0.18)") }}>{active ? "Active" : "Inactive"}</span></td>
+                    <td style={Object.assign({}, td, { textAlign: "center" })}><button onClick={function () { setResetSt(s); }} style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "7px 12px", borderRadius: "8px", border: "1.5px solid rgba(227,165,43,0.30)", background: "rgba(227,165,43,0.08)", color: "#7A5408", fontSize: "12px", fontWeight: "700", cursor: "pointer" }}><RefreshCw size={12} /> Reset</button></td>
                   </tr>
                 );
               })}
@@ -215,7 +215,7 @@ function StudentManagement() {
           </table>
         </div>
       )}
-      {!loading && !error && filtered.length > 0 && <div style={{ padding: "12px 24px", borderTop: "1px solid rgba(226,232,240,0.60)", fontSize: "12px", color: "#94a3b8", textAlign: "right" }}>{filtered.length} / {students.length} shown</div>}
+      {!loading && !error && filtered.length > 0 && <div style={{ padding: "12px 24px", borderTop: "1px solid rgba(217,211,195,0.60)", fontSize: "12px", color: "#8A8F84", textAlign: "right" }}>{filtered.length} / {students.length} shown</div>}
       {resetSt && <ResetPasswordModal student={resetSt} onClose={function () { setResetSt(null); }} />}
       <style>{`@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`}</style>
     </GlassCard>
@@ -227,13 +227,13 @@ function StatCard(props) {
   return (
     <GlassCard style={{ padding: "20px 24px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
-        <div style={{ fontSize: "12px", fontWeight: "600", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.6px" }}>{props.label}</div>
-        <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: props.iconBg || "rgba(13,148,136,0.10)", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon size={17} color={props.iconColor || "#0D9488"} /></div>
+        <div style={{ fontSize: "12px", fontWeight: "600", color: "#4A524F", textTransform: "uppercase", letterSpacing: "0.6px" }}>{props.label}</div>
+        <div style={{ width: "36px", height: "36px", borderRadius: "4px", background: props.iconBg || "rgba(29,79,71,0.10)", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon size={17} color={props.iconColor || "#1D4F47"} /></div>
       </div>
-      <div style={{ fontFamily: "Georgia,serif", fontSize: "28px", fontWeight: "700", color: "#0f172a", lineHeight: "1" }}>
-        {props.loading ? <span style={{ fontSize: "16px", color: "#94a3b8" }}>—</span> : props.value}
+      <div style={{ fontFamily: "'Eczar',Georgia,serif", fontSize: "28px", fontWeight: "700", color: "#141A18", lineHeight: "1" }}>
+        {props.loading ? <span style={{ fontSize: "16px", color: "#8A8F84" }}>—</span> : props.value}
       </div>
-      {props.sub && <div style={{ fontSize: "12px", color: "#64748b", marginTop: "6px" }}>{props.sub}</div>}
+      {props.sub && <div style={{ fontSize: "12px", color: "#4A524F", marginTop: "6px" }}>{props.sub}</div>}
     </GlassCard>
   );
 }
@@ -279,41 +279,41 @@ function AdminDashboard() {
   ];
 
   return (
-    <div style={{ minHeight: "100vh", background: "linear-gradient(145deg,#F1F5F9 0%,#e8f4f1 40%,#F1F5F9 100%)", fontFamily: "'Inter','Segoe UI',system-ui,sans-serif" }}>
-      <div style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(255,255,255,0.80)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", borderBottom: "1px solid rgba(226,232,240,0.70)", padding: "0 24px" }}>
+    <div style={{ minHeight: "100vh", background: "#FAF8F2", fontFamily: "'Hind',system-ui,sans-serif" }}>
+      <div style={{ position: "sticky", top: 0, zIndex: 50, background: "#FFFFFF", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", borderBottom: "1px solid rgba(217,211,195,0.70)", padding: "0 24px" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: "60px", gap: "12px", flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: "linear-gradient(135deg,#0D9488,#0f766e)", display: "flex", alignItems: "center", justifyContent: "center" }}><BookOpen size={16} color="white" /></div>
-            <div><div style={{ fontFamily: "Georgia,serif", fontWeight: "700", fontSize: "15px", color: "#0f172a" }}>AYURTHON</div><div style={{ fontSize: "10px", color: "#64748b" }}>ADMIN PANEL</div></div>
+            <div className="ss-mark">SS</div>
+            <div><div className="ss-word" style={{ fontSize: "15px", color: "#141A18" }}>Samhita <span style={{ color: "#1D4F47" }}>Shots</span></div><div style={{ fontSize: "10px", color: "#4A524F", letterSpacing: "0.14em", marginTop: "3px" }}>ADMIN PANEL</div></div>
           </div>
           <div style={{ display: "flex", gap: "4px" }}>
             {tabs.map(function (tab) {
               var Icon = tab.icon;
-              return (<button key={tab.id} onClick={function () { setActiveTab(tab.id); }} style={{ display: "flex", alignItems: "center", gap: "6px", padding: "7px 14px", borderRadius: "9px", border: "none", background: activeTab === tab.id ? "rgba(13,148,136,0.12)" : "transparent", color: activeTab === tab.id ? "#0D9488" : "#64748b", fontSize: "13px", fontWeight: activeTab === tab.id ? "700" : "500", cursor: "pointer" }}><Icon size={14} />{tab.label}</button>);
+              return (<button key={tab.id} onClick={function () { setActiveTab(tab.id); }} style={{ display: "flex", alignItems: "center", gap: "6px", padding: "7px 14px", borderRadius: "4px", border: "none", background: activeTab === tab.id ? "rgba(29,79,71,0.12)" : "transparent", color: activeTab === tab.id ? "#1D4F47" : "#4A524F", fontSize: "13px", fontWeight: activeTab === tab.id ? "700" : "500", cursor: "pointer" }}><Icon size={14} />{tab.label}</button>);
             })}
           </div>
-          <button onClick={handleLogout} style={{ padding: "7px 16px", borderRadius: "9px", border: "1.5px solid #e2e8f0", background: "transparent", color: "#64748b", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>Logout</button>
+          <button onClick={handleLogout} style={{ padding: "7px 16px", borderRadius: "4px", border: "1.5px solid #D9D3C3", background: "transparent", color: "#4A524F", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>Logout</button>
         </div>
       </div>
 
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "28px 20px" }}>
         {activeTab === "overview" && (
           <div>
-            <div style={{ marginBottom: "24px" }}><h1 style={{ fontFamily: "Georgia,serif", fontSize: "22px", fontWeight: "700", color: "#0f172a", margin: "0 0 4px" }}>Dashboard Overview</h1><p style={{ fontSize: "13px", color: "#64748b", margin: "0" }}>Platform ka ek nazar mein status.</p></div>
+            <div style={{ marginBottom: "24px" }}><h1 style={{ fontFamily: "'Eczar',Georgia,serif", fontSize: "22px", fontWeight: "700", color: "#141A18", margin: "0 0 4px" }}>Dashboard Overview</h1><p style={{ fontSize: "13px", color: "#4A524F", margin: "0" }}>Platform ka ek nazar mein status.</p></div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: "16px", marginBottom: "28px" }}>
               <StatCard label="Total Questions" value={stats ? (stats.total || 0) : 0} loading={statsLoading} icon={ClipboardList} />
-              <StatCard label="Live Tests" value={liveTests.length} loading={false} icon={Activity} iconBg="rgba(212,175,55,0.12)" iconColor="#92700a" />
+              <StatCard label="Live Tests" value={liveTests.length} loading={false} icon={Activity} iconBg="rgba(227,165,43,0.12)" iconColor="#7A5408" />
               <StatCard label="MCQ Questions" value={stats ? (stats.mcq || 0) : 0} loading={statsLoading} icon={BookOpen} />
-              <StatCard label="Platform Uptime" value="99.9%" loading={false} icon={TrendingUp} iconBg="rgba(34,197,94,0.10)" iconColor="#16a34a" />
+              <StatCard label="Platform Uptime" value="99.9%" loading={false} icon={TrendingUp} iconBg="rgba(34,197,94,0.10)" iconColor="#2F7A4D" />
             </div>
             <GlassCard style={{ padding: "0", overflow: "hidden" }}>
-              <div style={{ padding: "18px 24px", borderBottom: "1px solid rgba(226,232,240,0.60)" }}><div style={{ fontFamily: "Georgia,serif", fontSize: "16px", fontWeight: "700", color: "#0f172a" }}>Live Tests</div></div>
+              <div style={{ padding: "18px 24px", borderBottom: "1px solid rgba(217,211,195,0.60)" }}><div style={{ fontFamily: "'Eczar',Georgia,serif", fontSize: "16px", fontWeight: "700", color: "#141A18" }}>Live Tests</div></div>
               {liveTests.length === 0
-                ? <div style={{ padding: "36px", textAlign: "center", color: "#94a3b8", fontSize: "14px" }}>Abhi koi test published nahi hai.</div>
+                ? <div style={{ padding: "36px", textAlign: "center", color: "#8A8F84", fontSize: "14px" }}>Abhi koi test published nahi hai.</div>
                 : <div style={{ padding: "8px 0" }}>{liveTests.map(function (test) { return (
-                    <div key={test._id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 24px", borderBottom: "1px solid rgba(226,232,240,0.40)", gap: "12px", flexWrap: "wrap" }}>
-                      <div><div style={{ fontWeight: "600", color: "#0f172a", fontSize: "14px" }}>{test.title}</div><div style={{ fontSize: "12px", color: "#64748b" }}>{Array.isArray(test.questions) ? test.questions.length : "?"} Qs · {test.duration_minutes} min</div></div>
-                      <span style={{ padding: "4px 12px", borderRadius: "99px", fontSize: "11px", fontWeight: "700", background: "rgba(13,148,136,0.10)", color: "#0D9488", border: "1px solid rgba(13,148,136,0.22)" }}>🟢 Live</span>
+                    <div key={test._id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 24px", borderBottom: "1px solid rgba(217,211,195,0.40)", gap: "12px", flexWrap: "wrap" }}>
+                      <div><div style={{ fontWeight: "600", color: "#141A18", fontSize: "14px" }}>{test.title}</div><div style={{ fontSize: "12px", color: "#4A524F" }}>{Array.isArray(test.questions) ? test.questions.length : "?"} Qs · {test.duration_minutes} min</div></div>
+                      <span style={{ padding: "4px 12px", borderRadius: "3px", fontSize: "11px", fontWeight: "700", background: "rgba(29,79,71,0.10)", color: "#1D4F47", border: "1px solid rgba(29,79,71,0.22)" }}>🟢 Live</span>
                     </div>
                   ); })}</div>
               }
@@ -322,7 +322,7 @@ function AdminDashboard() {
         )}
         {activeTab === "students" && (
           <div>
-            <div style={{ marginBottom: "24px" }}><h1 style={{ fontFamily: "Georgia,serif", fontSize: "22px", fontWeight: "700", color: "#0f172a", margin: "0 0 4px" }}>Student Management</h1><p style={{ fontSize: "13px", color: "#64748b", margin: "0" }}>Saare registered students.</p></div>
+            <div style={{ marginBottom: "24px" }}><h1 style={{ fontFamily: "'Eczar',Georgia,serif", fontSize: "22px", fontWeight: "700", color: "#141A18", margin: "0 0 4px" }}>Student Management</h1><p style={{ fontSize: "13px", color: "#4A524F", margin: "0" }}>Saare registered students.</p></div>
             <StudentManagement />
           </div>
         )}

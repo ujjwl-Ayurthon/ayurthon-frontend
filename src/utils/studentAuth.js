@@ -1,6 +1,6 @@
 // src/utils/studentAuth.js — Single source of truth for student auth
 
-var BACKEND   = "https://ayurthon-backend.onrender.com";
+var BACKEND   = (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_API_URL) ? import.meta.env.VITE_API_URL.replace(/\/$/, "") : "https://ayurthon-backend.onrender.com";
 var TOKEN_KEY = "ayurthon_student_token";
 var USER_KEY  = "student_user";
 

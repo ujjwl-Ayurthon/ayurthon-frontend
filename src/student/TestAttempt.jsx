@@ -223,8 +223,8 @@ export default function TestAttempt() {
     <div style={{ minHeight: '100vh', background: 'var(--dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
       <div style={{ width: '100%', maxWidth: '420px' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <div style={{ fontSize: '2.5rem' }}>🌿</div>
-          <h1 style={{ color: '#E8750A', fontSize: '1.6rem', fontWeight: 800 }}>Ayurthon</h1>
+          <div className="ss-mark" style={{ width: '52px', height: '52px', fontSize: '20px', marginBottom: '10px' }}>SS</div>
+          <h1 className="ss-word" style={{ color: '#FFFFFF', fontSize: '1.5rem' }}>Samhita <b>Shots</b></h1>
           <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem', marginTop: '4px' }}>{test ? test.title : ''}</p>
         </div>
         <div className="card">
@@ -237,13 +237,13 @@ export default function TestAttempt() {
               <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--green)' }}>{test ? test.duration_minutes : 0}</div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Minutes</div>
             </div>
-            <div style={{ background: '#F0F4FF', borderRadius: '8px', padding: '12px' }}>
-              <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#3730A3' }}>{test ? test.total_marks : 0}</div>
+            <div style={{ background: '#E8EDF4', borderRadius: '8px', padding: '12px' }}>
+              <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#2B4C7E' }}>{test ? test.total_marks : 0}</div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Marks</div>
             </div>
           </div>
           {test && (
-            <div style={{ background: '#F0F4FF', borderRadius: '8px', padding: '10px 14px', fontSize: '0.82rem', color: '#3730A3', marginBottom: '16px', textAlign: 'center' }}>
+            <div style={{ background: '#E8EDF4', borderRadius: '8px', padding: '10px 14px', fontSize: '0.82rem', color: '#2B4C7E', marginBottom: '16px', textAlign: 'center' }}>
               +{test.correct_marks || 4} Correct &nbsp;|&nbsp; -{test.negative_marks || 1} Wrong
             </div>
           )}
@@ -259,7 +259,7 @@ export default function TestAttempt() {
                 ⚠️ Agar pehle attempt kiya hai to result dikha diya jayega
               </small>
             </div>
-            <div style={{ background: '#FFF3CD', borderRadius: '8px', padding: '10px 14px', fontSize: '0.82rem', color: '#856404', marginBottom: '16px' }}>
+            <div style={{ background: '#FBF1D9', borderRadius: '8px', padding: '10px 14px', fontSize: '0.82rem', color: '#7A5408', marginBottom: '16px' }}>
               ⚠️ Tab band mat karein — progress save hoti rahegi
             </div>
             <button type="submit" className="btn btn-primary btn-full btn-lg">🚀 Test Start करें</button>
@@ -282,7 +282,7 @@ export default function TestAttempt() {
   var isWarning = timeLeft < 300
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F8F9FA' }}>
+    <div style={{ minHeight: '100vh', background: '#F2EEE2' }}>
       <div className="cbt-header">
         <div>
           <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)' }}>{test.title}</div>
@@ -299,7 +299,7 @@ export default function TestAttempt() {
         <div className="card" style={{ marginBottom: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
             <span className="badge" style={{ background: 'var(--saffron-light)', color: 'var(--saffron)' }}>Question {currentQ + 1}</span>
-            <span className="badge" style={{ background: '#F0F4FF', color: '#3730A3' }}>{q.type ? q.type.replace(/_/g, ' ') : 'mcq'}</span>
+            <span className="badge" style={{ background: '#E8EDF4', color: '#2B4C7E' }}>{q.type ? q.type.replace(/_/g, ' ') : 'mcq'}</span>
           </div>
           <p className="deva" style={{ fontSize: '1.05rem', lineHeight: '1.9', marginBottom: '20px', fontWeight: 500 }}>{q.text}</p>
           {Object.entries(q.options).map(function(entry) {

@@ -13,13 +13,14 @@ export default function AdminLayout() {
     { to: '/admin/upload',    label: '📤 Upload'  },
     { to: '/admin/questions', label: '📚 Bank'    },
     { to: '/admin/builder',   label: '🏗️ Builder' },
-    { to: '/admin/tests',     label: '📋 Tests'   }
+    { to: '/admin/tests',     label: '📋 Tests'   },
+    { to: '/admin/library',   label: '📖 Library' }
   ]
 
   return (
     <>
       <nav className="navbar">
-        <a className="navbar-brand">🌿 Ayur<span>thon</span> Admin</a>
+        <a className="navbar-brand"><span className="ss-mark" style={{ width: 30, height: 30, fontSize: 13 }}>SS</span>Samhita <span>Shots</span><small>ADMIN</small></a>
         <div className="navbar-links">
           {links.map(function(l) {
             return (

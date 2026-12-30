@@ -55,29 +55,29 @@ function extractStudentObj(data) {
 // ─────────────────────────────────────────────────────────────────────────────
 function HelpWidget() {
   var s = useState(false); var isOpen = s[0]; var setIsOpen = s[1];
-  function openWA() { window.open("https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + encodeURIComponent("Namaste! Ayurthon login mein madad chahiye."), "_blank"); }
-  function openMail() { window.open("mailto:" + SUPPORT_EMAIL + "?subject=Ayurthon%20Login%20Help", "_blank"); }
+  function openWA() { window.open("https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + encodeURIComponent("Namaste! Samhita Shots login mein madad chahiye."), "_blank"); }
+  function openMail() { window.open("mailto:" + SUPPORT_EMAIL + "?subject=Samhita%20Shots%20Login%20Help", "_blank"); }
 
   return (
     <div style={{ position: "fixed", bottom: "28px", right: "24px", zIndex: 999 }}>
       {isOpen && (
-        <div style={{ position: "absolute", bottom: "64px", right: "0", width: "262px", background: "rgba(255,255,255,0.95)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.72)", borderRadius: "18px", boxShadow: "0 20px 60px rgba(15,23,42,0.14)", padding: "20px" }}>
+        <div style={{ position: "absolute", bottom: "64px", right: "0", width: "262px", background: "#FFFFFF", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "1px solid #D9D3C3", borderRadius: "8px", boxShadow: "0 20px 60px rgba(20,26,24,0.14)", padding: "20px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-            <div><div style={{ fontSize: "14px", fontWeight: "700", color: "#0f172a", fontFamily: "Georgia,serif" }}>Need Help?</div><div style={{ fontSize: "11px", color: "#64748b" }}>2 ghante mein reply milega</div></div>
-            <button onClick={function() { setIsOpen(false); }} style={{ background: "none", border: "none", cursor: "pointer", color: "#94a3b8" }}><X size={16} /></button>
+            <div><div style={{ fontSize: "14px", fontWeight: "700", color: "#141A18", fontFamily: "'Eczar',Georgia,serif" }}>Need Help?</div><div style={{ fontSize: "11px", color: "#4A524F" }}>2 ghante mein reply milega</div></div>
+            <button onClick={function() { setIsOpen(false); }} style={{ background: "none", border: "none", cursor: "pointer", color: "#8A8F84" }}><X size={16} /></button>
           </div>
-          <button onClick={openWA} style={{ display: "flex", alignItems: "center", gap: "12px", width: "100%", padding: "12px 14px", borderRadius: "12px", border: "1px solid rgba(37,211,102,0.25)", background: "rgba(37,211,102,0.08)", cursor: "pointer", marginBottom: "10px" }}>
-            <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: "#25D366", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><MessageCircle size={18} color="white" fill="white" /></div>
-            <div style={{ textAlign: "left" }}><div style={{ fontSize: "13px", fontWeight: "700", color: "#0f172a" }}>WhatsApp</div><div style={{ fontSize: "11px", color: "#64748b" }}>Dr. Ujjawal se baat karo</div></div>
+          <button onClick={openWA} style={{ display: "flex", alignItems: "center", gap: "12px", width: "100%", padding: "12px 14px", borderRadius: "5px", border: "1px solid rgba(37,211,102,0.25)", background: "rgba(37,211,102,0.08)", cursor: "pointer", marginBottom: "10px" }}>
+            <div style={{ width: "36px", height: "36px", borderRadius: "4px", background: "#25D366", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><MessageCircle size={18} color="white" fill="white" /></div>
+            <div style={{ textAlign: "left" }}><div style={{ fontSize: "13px", fontWeight: "700", color: "#141A18" }}>WhatsApp</div><div style={{ fontSize: "11px", color: "#4A524F" }}>Dr. Ujjawal se baat karo</div></div>
           </button>
-          <button onClick={openMail} style={{ display: "flex", alignItems: "center", gap: "12px", width: "100%", padding: "12px 14px", borderRadius: "12px", border: "1px solid rgba(13,148,136,0.22)", background: "rgba(13,148,136,0.07)", cursor: "pointer" }}>
-            <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: "linear-gradient(135deg,#0D9488,#0f766e)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Mail size={18} color="white" /></div>
-            <div style={{ textAlign: "left" }}><div style={{ fontSize: "13px", fontWeight: "700", color: "#0f172a" }}>Email Support</div><div style={{ fontSize: "11px", color: "#64748b" }}>ujjawal9431@gmail.com</div></div>
+          <button onClick={openMail} style={{ display: "flex", alignItems: "center", gap: "12px", width: "100%", padding: "12px 14px", borderRadius: "5px", border: "1px solid rgba(29,79,71,0.22)", background: "rgba(29,79,71,0.07)", cursor: "pointer" }}>
+            <div style={{ width: "36px", height: "36px", borderRadius: "4px", background: "#1D4F47", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Mail size={18} color="white" /></div>
+            <div style={{ textAlign: "left" }}><div style={{ fontSize: "13px", fontWeight: "700", color: "#141A18" }}>Email Support</div><div style={{ fontSize: "11px", color: "#4A524F" }}>ujjawal9431@gmail.com</div></div>
           </button>
-          <div style={{ marginTop: "14px", textAlign: "center", fontSize: "11px", color: "#94a3b8" }}>Powered by Ayurthon ✦</div>
+          <div style={{ marginTop: "14px", textAlign: "center", fontSize: "11px", color: "#8A8F84" }}>Samhita Shots ✦</div>
         </div>
       )}
-      <button onClick={function() { setIsOpen(!isOpen); }} style={{ width: "52px", height: "52px", borderRadius: "50%", border: "none", background: isOpen ? "linear-gradient(135deg,#475569,#334155)" : "linear-gradient(135deg,#0D9488,#0f766e)", color: "white", cursor: "pointer", boxShadow: "0 8px 24px rgba(13,148,136,0.40)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <button onClick={function() { setIsOpen(!isOpen); }} style={{ width: "52px", height: "52px", borderRadius: "50%", border: "none", background: isOpen ? "linear-gradient(135deg,#4A524F,#2A322F)" : "#1D4F47", color: "white", cursor: "pointer", boxShadow: "0 1px 2px rgba(20,26,24,0.12)", display: "flex", alignItems: "center", justifyContent: "center" }}>
         {isOpen ? <X size={20} /> : <HelpCircle size={22} />}
       </button>
     </div>
@@ -125,9 +125,9 @@ function StudentLogin() {
   // Show spinner while validating existing session
   if (checkingSession) {
     return (
-      <div style={{ minHeight: "100vh", background: "linear-gradient(145deg,#F1F5F9 0%,#e8f4f1 40%,#F1F5F9 100%)", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
-        <div style={{ width: "36px", height: "36px", border: "3px solid rgba(13,148,136,0.2)", borderTop: "3px solid #0D9488", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
-        <p style={{ color: "#64748b", fontSize: "14px" }}>Session check ho raha hai...</p>
+      <div style={{ minHeight: "100vh", background: "#FAF8F2", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
+        <div style={{ width: "36px", height: "36px", border: "3px solid rgba(29,79,71,0.2)", borderTop: "3px solid #1D4F47", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
+        <p style={{ color: "#4A524F", fontSize: "14px" }}>Session check ho raha hai...</p>
         <style>{`@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`}</style>
       </div>
     );
@@ -188,35 +188,35 @@ function StudentLogin() {
 
   function onKey(e) { if (e.key === "Enter" && !loading) handleSubmit(); }
 
-  var inp = { width: "100%", padding: "12px 16px", borderRadius: "12px", border: "1.5px solid rgba(13,148,136,0.18)", background: "rgba(255,255,255,0.65)", fontSize: "14px", color: "#0f172a", outline: "none", boxSizing: "border-box", fontFamily: "inherit" };
-  var lbl = { fontSize: "11px", fontWeight: "700", color: "#475569", marginBottom: "6px", display: "block", letterSpacing: "0.5px", textTransform: "uppercase" };
+  var inp = { width: "100%", padding: "12px 16px", borderRadius: "5px", border: "1.5px solid rgba(29,79,71,0.18)", background: "#FFFFFF", fontSize: "14px", color: "#141A18", outline: "none", boxSizing: "border-box", fontFamily: "inherit" };
+  var lbl = { fontSize: "11px", fontWeight: "700", color: "#4A524F", marginBottom: "6px", display: "block", letterSpacing: "0.5px", textTransform: "uppercase" };
 
   return (
-    <div style={{ minHeight: "100vh", background: "linear-gradient(145deg,#F1F5F9 0%,#e8f4f1 40%,#F1F5F9 100%)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "'Inter','Segoe UI',system-ui,sans-serif", padding: "24px" }}>
-      <div style={{ position: "fixed", top: "-80px", left: "-80px", width: "400px", height: "400px", borderRadius: "50%", background: "radial-gradient(circle,rgba(13,148,136,0.10) 0%,transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
-      <div style={{ position: "fixed", bottom: "-60px", right: "-60px", width: "350px", height: "350px", borderRadius: "50%", background: "radial-gradient(circle,rgba(212,175,55,0.09) 0%,transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
+    <div style={{ minHeight: "100vh", background: "#FAF8F2", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "'Hind',system-ui,sans-serif", padding: "24px" }}>
+      <div style={{ position: "fixed", top: "-80px", left: "-80px", width: "400px", height: "400px", borderRadius: "50%", background: "radial-gradient(circle,rgba(29,79,71,0.10) 0%,transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
+      <div style={{ position: "fixed", bottom: "-60px", right: "-60px", width: "350px", height: "350px", borderRadius: "50%", background: "radial-gradient(circle,rgba(227,165,43,0.09) 0%,transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
 
       <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "420px" }}>
         <div style={{ textAlign: "center", marginBottom: "32px" }}>
           <div onClick={function() { navigate("/"); }} style={{ display: "inline-flex", alignItems: "center", gap: "10px", cursor: "pointer", marginBottom: "8px" }}>
-            <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "linear-gradient(135deg,#0D9488,#0f766e)", display: "flex", alignItems: "center", justifyContent: "center" }}><BookOpen size={20} color="white" /></div>
-            <span style={{ fontFamily: "Georgia,serif", fontWeight: "700", fontSize: "22px", color: "#0f172a" }}>AYURTHON</span>
+            <div className="ss-mark" style={{ width: "44px", height: "44px", fontSize: "18px" }}>SS</div>
+            <span className="ss-word" style={{ fontSize: "22px", color: "#141A18" }}>Samhita <span style={{ color: "#1D4F47" }}>Shots</span></span>
           </div>
-          <p style={{ fontSize: "13px", color: "#64748b", margin: "0" }}>by Dr. Ujjawal Pratap Singh</p>
+          <p style={{ fontSize: "13px", color: "#4A524F", margin: "0" }}>by Dr. Ujjawal Pratap Singh</p>
         </div>
 
-        <div style={{ background: "rgba(255,255,255,0.72)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.65)", borderRadius: "24px", boxShadow: "0 24px 64px rgba(13,148,136,0.12), 0 1px 0 rgba(255,255,255,0.9) inset", padding: "36px 32px" }}>
-          <div style={{ display: "flex", background: "rgba(241,245,249,0.80)", borderRadius: "12px", padding: "4px", marginBottom: "28px" }}>
+        <div style={{ background: "#FFFFFF", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "1px solid #D9D3C3", borderRadius: "8px", boxShadow: "0 1px 2px rgba(20,26,24,0.12)", padding: "36px 32px" }}>
+          <div style={{ display: "flex", background: "rgba(242,238,226,0.80)", borderRadius: "5px", padding: "4px", marginBottom: "28px" }}>
             {["login","register"].map(function(m) {
-              return (<button key={m} onClick={function() { setMode(m); resetForm(); }} style={{ flex: 1, padding: "9px", borderRadius: "9px", border: "none", background: mode === m ? "white" : "transparent", color: mode === m ? "#0D9488" : "#64748b", fontWeight: mode === m ? "700" : "500", fontSize: "13px", cursor: "pointer", boxShadow: mode === m ? "0 2px 8px rgba(15,23,42,0.08)" : "none", transition: "all 0.2s" }}>
+              return (<button key={m} onClick={function() { setMode(m); resetForm(); }} style={{ flex: 1, padding: "9px", borderRadius: "4px", border: "none", background: mode === m ? "white" : "transparent", color: mode === m ? "#1D4F47" : "#4A524F", fontWeight: mode === m ? "700" : "500", fontSize: "13px", cursor: "pointer", boxShadow: mode === m ? "0 2px 8px rgba(20,26,24,0.08)" : "none", transition: "all 0.2s" }}>
                 {m === "login" ? "Login" : "Register"}
               </button>);
             })}
           </div>
 
           <div style={{ marginBottom: "24px" }}>
-            <h1 style={{ fontFamily: "Georgia,serif", fontSize: "22px", fontWeight: "700", color: "#0f172a", margin: "0 0 6px" }}>{mode === "login" ? "Welcome Back 👋" : "Join Ayurthon 🚀"}</h1>
-            <p style={{ fontSize: "13px", color: "#64748b", margin: "0" }}>{mode === "login" ? "Apne Telegram username se login karo." : "Free account banao, practice shuru karo."}</p>
+            <h1 style={{ fontFamily: "'Eczar',Georgia,serif", fontSize: "22px", fontWeight: "700", color: "#141A18", margin: "0 0 6px" }}>{mode === "login" ? "Welcome back" : "Join Samhita Shots"}</h1>
+            <p style={{ fontSize: "13px", color: "#4A524F", margin: "0" }}>{mode === "login" ? "Apne Telegram username se login karo." : "Free account banao, practice shuru karo."}</p>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -226,7 +226,7 @@ function StudentLogin() {
             <div>
               <label style={lbl}>Telegram Username</label>
               <div style={{ position: "relative" }}>
-                <span style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", color: "#94a3b8", fontSize: "14px", fontWeight: "600", pointerEvents: "none" }}>@</span>
+                <span style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", color: "#8A8F84", fontSize: "14px", fontWeight: "600", pointerEvents: "none" }}>@</span>
                 <input value={form.telegram_username} onChange={setField("telegram_username")} onKeyDown={onKey} placeholder="your_username" style={Object.assign({}, inp, { paddingLeft: "30px" })} autoComplete="username" autoCapitalize="none" spellCheck={false} />
               </div>
             </div>
@@ -234,7 +234,7 @@ function StudentLogin() {
               <label style={lbl}>Password</label>
               <div style={{ position: "relative" }}>
                 <input type={showPass ? "text" : "password"} value={form.password} onChange={setField("password")} onKeyDown={onKey} placeholder="••••••••" style={Object.assign({}, inp, { paddingRight: "44px" })} autoComplete={mode === "login" ? "current-password" : "new-password"} />
-                <button onClick={function() { setShowPass(!showPass); }} style={{ position: "absolute", right: "14px", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "#94a3b8", display: "flex", alignItems: "center", padding: "0" }}>
+                <button onClick={function() { setShowPass(!showPass); }} style={{ position: "absolute", right: "14px", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "#8A8F84", display: "flex", alignItems: "center", padding: "0" }}>
                   {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
@@ -245,23 +245,23 @@ function StudentLogin() {
           </div>
 
           {error && (
-            <div style={{ marginTop: "16px", padding: "12px 14px", borderRadius: "10px", background: "rgba(225,29,72,0.08)", border: "1px solid rgba(225,29,72,0.20)", color: "#be123c", fontSize: "13px", lineHeight: "1.55" }}>{error}</div>
+            <div style={{ marginTop: "16px", padding: "12px 14px", borderRadius: "4px", background: "rgba(168,30,30,0.08)", border: "1px solid rgba(168,30,30,0.20)", color: "#A81E1E", fontSize: "13px", lineHeight: "1.55" }}>{error}</div>
           )}
 
-          <button onClick={handleSubmit} disabled={loading} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", marginTop: "24px", padding: "14px", borderRadius: "12px", border: "none", background: loading ? "#94a3b8" : "linear-gradient(135deg,#0D9488,#0f766e)", color: "white", fontSize: "15px", fontWeight: "700", cursor: loading ? "not-allowed" : "pointer", boxShadow: loading ? "none" : "0 8px 24px rgba(13,148,136,0.30)" }}>
+          <button onClick={handleSubmit} disabled={loading} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", marginTop: "24px", padding: "14px", borderRadius: "5px", border: "none", background: loading ? "#8A8F84" : "#1D4F47", color: "white", fontSize: "15px", fontWeight: "700", cursor: loading ? "not-allowed" : "pointer", boxShadow: loading ? "none" : "0 8px 24px rgba(29,79,71,0.30)" }}>
             {loading ? "Please wait..." : (<><Zap size={16} />{mode === "login" ? "Login" : "Create Account"}<ChevronRight size={16} /></>)}
           </button>
 
-          <div style={{ marginTop: "20px", textAlign: "center", fontSize: "13px", color: "#64748b" }}>
+          <div style={{ marginTop: "20px", textAlign: "center", fontSize: "13px", color: "#4A524F" }}>
             {mode === "login"
-              ? (<span>Account nahi hai?{" "}<button onClick={function() { setMode("register"); resetForm(); }} style={{ background: "none", border: "none", color: "#0D9488", fontWeight: "700", cursor: "pointer", fontSize: "13px", padding: "0" }}>Register karo</button></span>)
-              : (<span>Pehle se account hai?{" "}<button onClick={function() { setMode("login"); resetForm(); }} style={{ background: "none", border: "none", color: "#0D9488", fontWeight: "700", cursor: "pointer", fontSize: "13px", padding: "0" }}>Login karo</button></span>)
+              ? (<span>Account nahi hai?{" "}<button onClick={function() { setMode("register"); resetForm(); }} style={{ background: "none", border: "none", color: "#1D4F47", fontWeight: "700", cursor: "pointer", fontSize: "13px", padding: "0" }}>Register karo</button></span>)
+              : (<span>Pehle se account hai?{" "}<button onClick={function() { setMode("login"); resetForm(); }} style={{ background: "none", border: "none", color: "#1D4F47", fontWeight: "700", cursor: "pointer", fontSize: "13px", padding: "0" }}>Login karo</button></span>)
             }
           </div>
         </div>
 
         <div style={{ textAlign: "center", marginTop: "20px" }}>
-          <button onClick={function() { navigate("/"); }} style={{ background: "none", border: "none", color: "#94a3b8", fontSize: "13px", cursor: "pointer" }}>← Wapas Home par jaao</button>
+          <button onClick={function() { navigate("/"); }} style={{ background: "none", border: "none", color: "#8A8F84", fontSize: "13px", cursor: "pointer" }}>← Wapas Home par jaao</button>
         </div>
       </div>
       <HelpWidget />

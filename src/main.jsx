@@ -11,6 +11,7 @@ import QuestionBank from './admin/QuestionBank'
 import TestBuilder from './admin/TestBuilder'
 import TestList from './admin/TestList'
 import ResultsAdmin from './admin/ResultsAdmin'
+import Library from './admin/Library'
 
 import StudentLogin from './student/StudentLogin'
 import StudentDashboard from './student/StudentDashboard'
@@ -58,6 +59,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="builder" element={<TestBuilder />} />
           <Route path="tests" element={<TestList />} />
           <Route path="results/:test_id" element={<ResultsAdmin />} />
+          <Route path="library" element={<Library />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -256,10 +256,10 @@ export default function QuestionBank() {
                 <input type="checkbox" checked={isSelected} onChange={function() {}} />
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', gap: '6px', marginBottom: '4px', flexWrap: 'wrap' }}>
-                    <span className="badge" style={{ background: '#E8F4FD', color: '#1565C0', fontSize: '0.7rem' }}>{q.subject}</span>
-                    {q.sthan && <span className="badge" style={{ background: '#F0F4FF', color: '#3730A3', fontSize: '0.7rem' }}>{q.sthan}</span>}
-                    <span className="badge" style={{ background: '#FFF3CD', color: '#856404', fontSize: '0.7rem' }}>{q.type}</span>
-                    {q.is_duplicate && <span className="badge" style={{ background: '#FDE8E8', color: 'var(--error)', fontSize: '0.7rem' }}>⚠️ Duplicate</span>}
+                    <span className="badge" style={{ background: '#E8EDF4', color: '#2B4C7E', fontSize: '0.7rem' }}>{q.subject}</span>
+                    {q.sthan && <span className="badge" style={{ background: '#E8EDF4', color: '#2B4C7E', fontSize: '0.7rem' }}>{q.sthan}</span>}
+                    <span className="badge" style={{ background: '#FBF1D9', color: '#7A5408', fontSize: '0.7rem' }}>{q.type}</span>
+                    {q.is_duplicate && <span className="badge" style={{ background: '#F8E8E5', color: 'var(--error)', fontSize: '0.7rem' }}>⚠️ Duplicate</span>}
                   </div>
                   <p className="question-text">{q.text.substring(0, 160)}{q.text.length > 160 ? '...' : ''}</p>
                   <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
