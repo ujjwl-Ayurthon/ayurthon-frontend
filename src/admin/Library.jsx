@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react'
 import api from '../utils/api'
+import SAMHITAS, { samhitaByKey } from '../samhitas'
 
 // =============================================================================
 // Admin → Library
-// Landing page ki "Free Library" (Books & notes + AIAPGET papers) yahin se
-// add / edit / hide / delete hoti hai. Link: Telegram post, Google Drive ya PDF.
+// Landing page ki "Free Library" yahin se add / edit / hide / delete hoti hai.
+// Har item ek Samhita shelf mein jaata hai (list: src/samhitas.js).
+// Link: Telegram post, Google Drive ya PDF.
 // =============================================================================
 
-var EMPTY = { kind: 'book', title: '', subtitle: '', url: '', order: 0 }
+var EMPTY = { kind: 'book', samhita: 'charak', title: '', subtitle: '', url: '', order: 0 }
 
 function errMsg(err) {
   if (err && err.response && err.response.data) {
@@ -45,7 +47,7 @@ export default function Library() {
 
   function startEdit(item) {
     setEditId(item._id)
-    setForm({ kind: item.kind, title: item.title, subtitle: item.subtitle || '', url: item.url, order: item.order || 0 })
+    setForm({ kind: item.kind, samhita: item.samhita || 'other', title: item.title, subtitle: item.subtitle || '', url: item.url, order: item.order || 0 })
     setMessage(null)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -61,12 +63,12 @@ export default function Library() {
     if (!/^https?:\/\/\S+$/i.test(form.url.trim())) { setMessage({ type: 'error', text: 'Link http:// ya https:// se shuru hona chahiye.' }); return }
     setSaving(true)
     setMessage(null)
-    var body = { kind: form.kind, title: form.title.trim(), subtitle: form.subtitle.trim(), url: form.url.trim(), order: Number(form.order) || 0 }
+    var body = { kind: form.kind, samhita: form.samhita || 'other', title: form.title.trim(), subtitle: form.subtitle.trim(), url: form.url.trim(), order: Number(form.order) || 0 }
     var req = editId ? api.put('/api/resources/' + editId, body) : api.post('/api/resources', body)
     req.then(function() {
-        setMessage({ type: 'success', text: editId ? 'Update ho gaya.' : (form.kind === 'book' ? 'Book add ho gayi.' : 'Paper add ho gaya.') + ' Landing page par turant dikhega.' })
+        setMessage({ type: 'success', text: editId ? 'Update ho gaya.' : '"' + samhitaByKey(form.samhita).en + '" shelf mein add ho gaya. Landing page par turant dikhega.' })
         setEditId(null)
-        setForm(Object.assign({}, EMPTY, { kind: form.kind }))
+        setForm(Object.assign({}, EMPTY, { kind: form.kind, samhita: form.samhita }))
         load()
       })
       .catch(function(err) { setMessage({ type: 'error', text: errMsg(err) }) })
@@ -90,26 +92,25 @@ export default function Library() {
       .catch(function(err) { setMessage({ type: 'error', text: errMsg(err) }) })
   }
 
-  var shown = items.filter(function(i) { return filter === 'all' || i.kind === filter })
-  var bookCount  = items.filter(function(i) { return i.kind === 'book' }).length
-  var paperCount = items.filter(function(i) { return i.kind === 'paper' }).length
+  var shown = items.filter(function(i) { return filter === 'all' || (i.samhita || 'other') === filter })
+  function countFor(key) { return items.filter(function(i) { return (i.samhita || 'other') === key }).length }
 
   return (
     <div>
       <div className="page-header">
         <h1>Library</h1>
-        <p>Books, notes aur AIAPGET papers jo landing page ki Free Library mein dikhte hain. Jab tak yahan kuch add nahi hota, landing page purani default list dikhata hai.</p>
+        <p>Notes aur PYQ jo landing page ki Free Library mein Samhita-wise shelves mein dikhte hain. Jab tak yahan kuch add nahi hota, landing page default list dikhata hai.</p>
       </div>
 
       {message && <div className={'alert alert-' + message.type}>{message.text}</div>}
 
       <div className="card" style={{ marginBottom: '24px' }}>
-        <div className="card-title">{editId ? 'Edit item' : 'Add a book or paper'}</div>
+        <div className="card-title">{editId ? 'Edit item' : 'Add notes or PYQ'}</div>
         <form onSubmit={save}>
           <div className="form-group">
             <label className="form-label">Type</label>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              {[['book', '📚 Book / notes'], ['paper', '📝 AIAPGET paper']].map(function(k) {
+              {[['book', '📚 Notes / book'], ['paper', '📝 PYQ / paper']].map(function(k) {
                 var on = form.kind === k[0]
                 return (
                   <button type="button" key={k[0]} onClick={function() { setForm(Object.assign({}, form, { kind: k[0] })) }}
@@ -119,16 +120,23 @@ export default function Library() {
             </div>
           </div>
 
+          <div className="form-group">
+            <label className="form-label">Samhita (shelf) *</label>
+            <select className="form-control deva" value={form.samhita} onChange={setField('samhita')}>
+              {SAMHITAS.map(function(sh) { return <option key={sh.key} value={sh.key}>{sh.sa} — {sh.en}</option> })}
+            </select>
+          </div>
+
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0 16px' }}>
             <div className="form-group">
               <label className="form-label">Title *</label>
               <input className="form-control" value={form.title} onChange={setField('title')}
-                placeholder={form.kind === 'book' ? 'Kashyap Samhita — Chapter-wise Notes' : 'AIAPGET 2025 — Official Question Paper'} />
+                placeholder={form.kind === 'book' ? 'Kashyap Samhita — Chapter-wise Notes' : 'Charak Samhita — AIAPGET PYQs'} />
             </div>
             <div className="form-group">
               <label className="form-label">Subtitle (optional)</label>
               <input className="form-control" value={form.subtitle} onChange={setField('subtitle')}
-                placeholder={form.kind === 'book' ? 'Samhita / BAMS 2nd Year' : '2025'} />
+                placeholder={form.kind === 'book' ? 'Sutrasthana · Ch 1–18' : 'PYQ 2019–2025'} />
             </div>
           </div>
 
@@ -149,7 +157,7 @@ export default function Library() {
 
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" type="submit" disabled={saving}>
-              {saving ? 'Saving…' : (editId ? 'Save changes' : (form.kind === 'book' ? 'Add book' : 'Add paper'))}
+              {saving ? 'Saving…' : (editId ? 'Save changes' : (form.kind === 'book' ? 'Add notes' : 'Add PYQ'))}
             </button>
             {editId && <button className="btn btn-outline" type="button" onClick={cancelEdit}>Cancel</button>}
           </div>
@@ -157,20 +165,21 @@ export default function Library() {
       </div>
 
       <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-        {[['all', 'All (' + items.length + ')'], ['book', 'Books (' + bookCount + ')'], ['paper', 'Papers (' + paperCount + ')']].map(function(f) {
-          return <button key={f[0]} className={'btn btn-sm ' + (filter === f[0] ? 'btn-primary' : 'btn-outline')} onClick={function() { setFilter(f[0]) }}>{f[1]}</button>
+        <button className={'btn btn-sm ' + (filter === 'all' ? 'btn-primary' : 'btn-outline')} onClick={function() { setFilter('all') }}>All ({items.length})</button>
+        {SAMHITAS.filter(function(sh) { return countFor(sh.key) > 0 }).map(function(sh) {
+          return <button key={sh.key} className={'btn btn-sm ' + (filter === sh.key ? 'btn-primary' : 'btn-outline')} onClick={function() { setFilter(sh.key) }}>{sh.en} ({countFor(sh.key)})</button>
         })}
       </div>
 
       {loading ? (
         <div className="loading-wrap"><div className="spinner" /></div>
       ) : shown.length === 0 ? (
-        <div className="card" style={{ textAlign: 'center', color: 'var(--text-muted)' }}>Abhi koi item nahi hai. Upar form se pehli book ya paper add karein.</div>
+        <div className="card" style={{ textAlign: 'center', color: 'var(--text-muted)' }}>Abhi koi item nahi hai. Upar form se pehle notes ya PYQ add karein.</div>
       ) : (
         <div className="table-wrap">
           <table>
             <thead>
-              <tr><th style={{ width: '60px' }}>Order</th><th>Title</th><th style={{ width: '90px' }}>Type</th><th style={{ width: '90px' }}>Status</th><th style={{ width: '220px' }}>Actions</th></tr>
+              <tr><th style={{ width: '60px' }}>Order</th><th>Title</th><th style={{ width: '150px' }}>Samhita</th><th style={{ width: '80px' }}>Type</th><th style={{ width: '90px' }}>Status</th><th style={{ width: '220px' }}>Actions</th></tr>
             </thead>
             <tbody>
               {shown.map(function(item) {
@@ -184,7 +193,8 @@ export default function Library() {
                         <a href={item.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--green)', wordBreak: 'break-all' }}>{item.url}</a>
                       </div>
                     </td>
-                    <td><span className={'badge ' + (item.kind === 'book' ? 'badge-diagnostic' : 'badge-daily')}>{item.kind === 'book' ? 'Book' : 'Paper'}</span></td>
+                    <td className="deva" style={{ fontSize: '0.92rem' }}>{samhitaByKey(item.samhita || 'other').sa}</td>
+                    <td><span className={'badge ' + (item.kind === 'book' ? 'badge-diagnostic' : 'badge-daily')}>{item.kind === 'book' ? 'Notes' : 'PYQ'}</span></td>
                     <td><span className={'badge ' + (item.active ? 'badge-published' : 'badge-draft')}>{item.active ? 'Live' : 'Hidden'}</span></td>
                     <td>
                       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
