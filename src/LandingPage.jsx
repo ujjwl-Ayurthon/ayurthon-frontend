@@ -5,35 +5,26 @@ import {
   ExternalLink, Clock3, Languages, BarChart3, Trophy, RotateCcw, Send,
 } from "lucide-react";
 import BRAND from "./brand";
+import SAMHITAS from "./samhitas";
 import { apiFetch } from "./utils/api";
 import "./landing.css";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// LIBRARY DEFAULTS — dikhte hain jab tak admin panel (Library) se koi
-// book / paper add nahi hota. Admin se add karte hi wahi dikhenge.
+// LIBRARY DEFAULTS — Samhita-wise. Yeh tab tak dikhte hain jab tak admin panel
+// (Admin → Library) se koi item add nahi hota. Admin se add karte hi wahi dikhenge.
+// samhita: src/samhitas.js ki key · kind: "book" = Notes, "paper" = PYQ
 // ─────────────────────────────────────────────────────────────────────────────
-var DEFAULT_LIBRARY = {
-  books: [
-    { _id: "b1", title: "Charak Samhita — BAMS 1st Year Notes",      subtitle: "Samhita",          url: BRAND.telegramUrl },
-    { _id: "b2", title: "Sushrut Samhita — Complete Study Guide",     subtitle: "Samhita",          url: BRAND.telegramUrl },
-    { _id: "b3", title: "Ashtang Hridayam — Key Points Summary",      subtitle: "Samhita",          url: BRAND.telegramUrl },
-    { _id: "b4", title: "Dravyaguna, RSBK",                           subtitle: "Subject notes",    url: BRAND.telegramUrl },
-    { _id: "b5", title: "Prasuti Tantra, Kaumarabhritya",             subtitle: "Subject notes",    url: BRAND.telegramUrl },
-    { _id: "b6", title: "Kriya Sharir — MCQ Bank (Subject-wise)",     subtitle: "MCQ bank",         url: BRAND.telegramUrl },
-    { _id: "b7", title: "Rachana Sharir — Diagram Notes",             subtitle: "Diagram notes",    url: BRAND.telegramUrl },
-    { _id: "b8", title: "Swasthavritta — Preventive Ayurveda Notes",  subtitle: "Subject notes",    url: BRAND.telegramUrl },
-  ],
-  papers: [
-    { _id: "p1", title: "AIAPGET 2019 — Official Question Paper", subtitle: "2019", url: BRAND.telegramUrl },
-    { _id: "p2", title: "AIAPGET 2020 — Official Question Paper", subtitle: "2020", url: BRAND.telegramUrl },
-    { _id: "p3", title: "AIAPGET 2021 — Official Question Paper", subtitle: "2021", url: BRAND.telegramUrl },
-    { _id: "p4", title: "AIAPGET 2022 — Official Question Paper", subtitle: "2022", url: BRAND.telegramUrl },
-    { _id: "p5", title: "AIAPGET 2023 — Official Question Paper", subtitle: "2023", url: BRAND.telegramUrl },
-    { _id: "p6", title: "AIAPGET 2024 — Official Question Paper", subtitle: "2024", url: BRAND.telegramUrl },
-    { _id: "p7", title: "AIAPGET 2025 — Official Question Paper", subtitle: "2025", url: BRAND.telegramUrl },
-    { _id: "p8", title: "AIAPGET PYQ — Subject-wise Compiled PDF", subtitle: "Compiled", url: BRAND.telegramUrl },
-  ],
-};
+var DEFAULT_LIBRARY = [
+  { _id: "d1", samhita: "charak",   kind: "book",  title: "Charak Samhita — BAMS Notes",              subtitle: "Sthana-wise notes",   url: BRAND.telegramUrl },
+  { _id: "d2", samhita: "sushrut",  kind: "book",  title: "Sushrut Samhita — Complete Study Guide",   subtitle: "Sthana-wise guide",   url: BRAND.telegramUrl },
+  { _id: "d3", samhita: "ashtanga", kind: "book",  title: "Ashtang Hridayam — Key Points Summary",    subtitle: "Key points",          url: BRAND.telegramUrl },
+  { _id: "d4", samhita: "other",    kind: "book",  title: "Dravyaguna, RSBK",                         subtitle: "Subject notes",       url: BRAND.telegramUrl },
+  { _id: "d5", samhita: "other",    kind: "book",  title: "Prasuti Tantra, Kaumarabhritya",           subtitle: "Subject notes",       url: BRAND.telegramUrl },
+  { _id: "d6", samhita: "other",    kind: "book",  title: "Kriya Sharir — MCQ Bank (Subject-wise)",   subtitle: "MCQ bank",            url: BRAND.telegramUrl },
+  { _id: "d7", samhita: "other",    kind: "book",  title: "Rachana Sharir — Diagram Notes",           subtitle: "Diagram notes",       url: BRAND.telegramUrl },
+  { _id: "d8", samhita: "other",    kind: "book",  title: "Swasthavritta — Preventive Ayurveda Notes", subtitle: "Subject notes",      url: BRAND.telegramUrl },
+  { _id: "d9", samhita: "other",    kind: "paper", title: "AIAPGET PYQ — Subject-wise Compiled PDF",  subtitle: "Previous year questions", url: BRAND.telegramUrl },
+];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LEDGER — platform facts (numbers yahan badal sakte hain)
@@ -290,57 +281,86 @@ function DownloadModal(props) {
   );
 }
 
+function groupBySamhita(items) {
+  var shelves = SAMHITAS.map(function(sh) { return { meta: sh, items: [] }; });
+  var byKey = {};
+  shelves.forEach(function(sh) { byKey[sh.meta.key] = sh; });
+  items.forEach(function(it) {
+    var shelf = byKey[it.samhita] || byKey.other;
+    shelf.items.push(it);
+  });
+  return shelves.filter(function(sh) { return sh.items.length > 0; });
+}
+
 function Library() {
-  var tabS = useState("books");   var tab = tabS[0]; var setTab = tabS[1];
-  var libS = useState(DEFAULT_LIBRARY); var lib = libS[0]; var setLib = libS[1];
-  var modalS = useState(null);    var modal = modalS[0]; var setModal = modalS[1];
+  var libS   = useState(DEFAULT_LIBRARY); var lib = libS[0];     var setLib = libS[1];
+  var pickS  = useState("all");           var pick = pickS[0];   var setPick = pickS[1];
+  var modalS = useState(null);            var modal = modalS[0]; var setModal = modalS[1];
 
   useEffect(function() {
     var alive = true;
     apiFetch("/api/resources").then(function(r) {
       if (!alive || !r.ok || !r.data) return;
-      var books  = Array.isArray(r.data.books)  ? r.data.books  : [];
-      var papers = Array.isArray(r.data.papers) ? r.data.papers : [];
-      setLib({
-        books:  books.length  ? books  : DEFAULT_LIBRARY.books,
-        papers: papers.length ? papers : DEFAULT_LIBRARY.papers,
-      });
+      var items = Array.isArray(r.data.items) ? r.data.items
+        : [].concat(Array.isArray(r.data.books) ? r.data.books : [], Array.isArray(r.data.papers) ? r.data.papers : []);
+      if (items.length) setLib(items);
     });
     return function() { alive = false; };
   }, []);
 
-  var list = tab === "books" ? lib.books : lib.papers;
+  var shelves = groupBySamhita(lib);
+  var shown = pick === "all" ? shelves : shelves.filter(function(sh) { return sh.meta.key === pick; });
 
   return (
     <section className="ssl-sec" id="library" aria-label="Free library">
       <div className="wrap">
         <SectionHead no="03" title="The free library" />
-        <p className="ssl-sub">Doctor-curated notes and AIAPGET previous year papers. No sign-up needed to read.</p>
-        <div className="ssl-tabs" role="tablist">
-          <button role="tab" aria-selected={tab === "books"} className={tab === "books" ? "on" : ""} onClick={function() { setTab("books"); }}>
-            Books &amp; notes <span className="ct">{lib.books.length}</span>
+        <p className="ssl-sub">Notes and previous year questions, shelved Samhita by Samhita. No sign-up needed to read.</p>
+
+        <div className="ssl-shelfnav" role="tablist" aria-label="Choose a Samhita">
+          <button role="tab" aria-selected={pick === "all"} className={pick === "all" ? "on" : ""} onClick={function() { setPick("all"); }}>
+            <span className="sa">सर्वम्</span><small>All · {lib.length}</small>
           </button>
-          <button role="tab" aria-selected={tab === "papers"} className={tab === "papers" ? "on" : ""} onClick={function() { setTab("papers"); }}>
-            AIAPGET papers <span className="ct">{lib.papers.length}</span>
-          </button>
-        </div>
-        <div className="ssl-shelf" role="list">
-          {list.length === 0 && <div className="ssl-empty">Nothing here yet — new material is on its way.</div>}
-          {list.map(function(item, idx) {
+          {shelves.map(function(sh) {
             return (
-              <div key={item._id || idx} className="ssl-row" role="listitem">
-                <span className="no">{(idx + 1 < 10 ? "0" : "") + (idx + 1)}</span>
-                <div>
-                  <div className="tt">{item.title}</div>
-                  {item.subtitle ? <div className="st">{item.subtitle}</div> : null}
-                </div>
-                <button className="ssl-btn sm" onClick={function() { setModal(item); }} aria-label={"Get " + item.title}>
-                  <Download size={14} /> Get
-                </button>
-              </div>
+              <button key={sh.meta.key} role="tab" aria-selected={pick === sh.meta.key} className={pick === sh.meta.key ? "on" : ""} onClick={function() { setPick(sh.meta.key); }}>
+                <span className="sa">{sh.meta.sa}</span><small>{sh.meta.en} · {sh.items.length}</small>
+              </button>
             );
           })}
         </div>
+
+        <div className={"ssl-vols" + (shown.length === 1 ? " one" : "")}>
+          {shown.map(function(sh) {
+            return (
+              <article key={sh.meta.key} className="ssl-vol" aria-label={sh.meta.en}>
+                <header className="ssl-vol-hd">
+                  <span className="vno">Vol. {(shelves.indexOf(sh) + 1 < 10 ? "0" : "") + (shelves.indexOf(sh) + 1)}</span>
+                  <h3 className="sa">{sh.meta.sa}</h3>
+                  <div className="en">{sh.meta.en}</div>
+                </header>
+                <div className="ssl-vol-bd" role="list">
+                  {sh.items.map(function(item) {
+                    var isPyq = item.kind === "paper";
+                    return (
+                      <div key={item._id} className="ssl-entry" role="listitem">
+                        <span className={"tag" + (isPyq ? " pyq" : "")}>{isPyq ? "PYQ" : "Notes"}</span>
+                        <div className="txt">
+                          <div className="tt">{item.title}</div>
+                          {item.subtitle ? <div className="st">{item.subtitle}</div> : null}
+                        </div>
+                        <button className="ssl-btn sm" onClick={function() { setModal(item); }} aria-label={"Get " + item.title}>
+                          <Download size={14} /> Get
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
         <div className="ssl-note">
           New material is posted regularly — <a href={BRAND.telegramUrl} target="_blank" rel="noopener noreferrer">join {BRAND.telegramHandle} on Telegram</a> so you don't miss it.
         </div>
