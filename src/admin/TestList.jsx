@@ -38,7 +38,7 @@ function buildDefaultMessage(test) {
     : '✅ No Negative Marking'
   var qCount = test.questions ? test.questions.length : Math.round((test.total_marks || 0) / (test.correct_marks || 4))
   var marks  = qCount * (test.correct_marks || 4)
-  return TYPE_EMOJI[test.type] + ' Ayurthon — ' + TYPE_LABEL[test.type] + '\n\n' +
+  return TYPE_EMOJI[test.type] + ' Samhita Shots — ' + TYPE_LABEL[test.type] + '\n\n' +
     '📚 ' + test.title + '\n' +
     '━━━━━━━━━━━━━━━━\n' +
     '❓ Questions: ' + qCount + '\n' +
@@ -313,7 +313,7 @@ export default function TestList() {
                       <td><span className={'badge badge-' + t.status}>{t.status}</span></td>
                       <td>{t.telegram_sent ? '✅' : '—'}</td>
                       <td style={{ fontSize: '0.75rem', color: schedIST ? 'var(--saffron)' : 'var(--text-muted)' }}>{schedIST || '—'}</td>
-                      <td style={{ fontSize: '0.75rem', color: expiryIST ? '#E67E22' : 'var(--text-muted)' }}>
+                      <td style={{ fontSize: '0.75rem', color: expiryIST ? '#1D4F47' : 'var(--text-muted)' }}>
                         {expiryIST || <span style={{ color: 'var(--success)', fontSize: '0.72rem' }}>Always Open</span>}
                       </td>
                       <td>
@@ -332,8 +332,8 @@ export default function TestList() {
                           {t.status === 'published' && (
                             <>
                               <button className="btn btn-outline btn-sm" onClick={function() { copyLink(t.link_token) }} title="Copy Link">🔗</button>
-                              <button className="btn btn-sm" style={{ background: '#E67E22', color: 'white' }} onClick={function() { recalcRanks(t._id) }} title="Recalculate Ranks">🔄</button>
-                              <button className="btn btn-sm" style={{ background: '#6c757d', color: 'white' }} onClick={function() { closeTest(t._id) }} title="Close Test">🔒</button>
+                              <button className="btn btn-sm" style={{ background: '#1D4F47', color: 'white' }} onClick={function() { recalcRanks(t._id) }} title="Recalculate Ranks">🔄</button>
+                              <button className="btn btn-sm" style={{ background: '#4A524F', color: 'white' }} onClick={function() { closeTest(t._id) }} title="Close Test">🔒</button>
                             </>
                           )}
                           <button className="btn btn-sm btn-outline" onClick={function() { navigate('/admin/results/' + t._id) }} title="Results">📊</button>
@@ -377,8 +377,8 @@ export default function TestList() {
                   <div key={q._id} style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '14px', marginBottom: '10px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
                       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                        <span className="badge" style={{ background: '#E8F4FD', color: '#1565C0' }}>Q{i + 1}</span>
-                        <span className="badge" style={{ background: '#FFF3CD', color: '#856404', fontSize: '0.7rem' }}>{q.type}</span>
+                        <span className="badge" style={{ background: '#E8EDF4', color: '#2B4C7E' }}>Q{i + 1}</span>
+                        <span className="badge" style={{ background: '#FBF1D9', color: '#7A5408', fontSize: '0.7rem' }}>{q.type}</span>
                         <span className="badge" style={{ background: 'var(--green-light)', color: 'var(--success)', fontSize: '0.7rem' }}>Ans: {q.correct_answer}</span>
                       </div>
                       <button
@@ -396,7 +396,7 @@ export default function TestList() {
                         return (
                           <div key={k} style={{
                             padding: '5px 10px', borderRadius: '6px', fontSize: '0.82rem',
-                            background: k === q.correct_answer ? 'var(--green-light)' : '#F8F9FA',
+                            background: k === q.correct_answer ? 'var(--green-light)' : '#F2EEE2',
                             border: '1px solid ' + (k === q.correct_answer ? 'var(--success)' : 'var(--border)'),
                             fontWeight: k === q.correct_answer ? 600 : 400
                           }} className="deva">
@@ -605,10 +605,10 @@ export default function TestList() {
                 value={customMsg} onChange={function(e) { setCustomMsg(e.target.value) }} />
             </div>
 
-            <div style={{ background: '#1A1A2E', borderRadius: '8px', padding: '12px', marginBottom: '16px' }}>
+            <div style={{ background: '#141A18', borderRadius: '8px', padding: '12px', marginBottom: '16px' }}>
               <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.7rem', marginBottom: '6px' }}>📱 Preview</div>
               <div style={{ color: 'white', fontSize: '0.82rem', lineHeight: '1.8', whiteSpace: 'pre-wrap' }}>{customMsg}</div>
-              <div style={{ marginTop: '8px', background: '#2D6A4F', borderRadius: '6px', padding: '7px 12px', textAlign: 'center', color: 'white', fontSize: '0.82rem', fontWeight: 600 }}>
+              <div style={{ marginTop: '8px', background: '#1D4F47', borderRadius: '6px', padding: '7px 12px', textAlign: 'center', color: 'white', fontSize: '0.82rem', fontWeight: 600 }}>
                 🚀 Launch CBT Test — अभी Attempt करें
               </div>
             </div>

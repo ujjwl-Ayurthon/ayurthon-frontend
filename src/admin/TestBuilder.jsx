@@ -147,7 +147,7 @@ export default function TestBuilder() {
           </div>
 
           {/* Summary */}
-          <div style={{ background: '#F0F4FF', borderRadius: '8px', padding: '12px', marginBottom: '16px', fontSize: '0.87rem' }}>
+          <div style={{ background: '#E8EDF4', borderRadius: '8px', padding: '12px', marginBottom: '16px', fontSize: '0.87rem' }}>
             <div>📋 Questions: <strong>{questions.length}</strong></div>
             <div>🏆 Total Marks: <strong style={{ color: 'var(--saffron)' }}>{totalMarks}</strong></div>
             <div>⏱ Duration: <strong>{duration} min</strong></div>

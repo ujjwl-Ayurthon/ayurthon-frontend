@@ -21,12 +21,12 @@ export default function Leaderboard() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--dark)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--paper)' }}>
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg, #1A1A2E, #2D6A4F)', padding: '32px 20px', textAlign: 'center' }}>
+      <div style={{ background: '#1D4F47', padding: '32px 20px', textAlign: 'center', borderBottom: '4px solid #E3A52B' }}>
         <div style={{ fontSize: '2.5rem' }}>🏆</div>
-        <h1 style={{ color: '#E8750A', fontSize: '1.8rem', fontWeight: 900, marginTop: '8px' }}>Leaderboard</h1>
-        {data && <p style={{ color: 'rgba(255,255,255,0.6)', marginTop: '4px' }}>{data.total_students} students ne attempt kiya</p>}
+        <h1 style={{ color: '#FFFFFF', fontSize: '1.9rem', fontWeight: 800, marginTop: '8px' }}>Leaderboard</h1>
+        {data && <p style={{ color: 'rgba(255,255,255,0.75)', marginTop: '4px' }}>{data.total_students} students ne attempt kiya</p>}
       </div>
 
       <div style={{ maxWidth: '640px', margin: '0 auto', padding: '20px 16px' }}>
@@ -42,26 +42,26 @@ export default function Leaderboard() {
               <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: '12px', marginBottom: '28px' }}>
                 {/* 2nd */}
                 <div style={{ textAlign: 'center', flex: 1 }}>
-                  <div style={{ background: 'rgba(255,255,255,0.1)', borderRadius: '12px 12px 0 0', padding: '16px 8px', borderBottom: '4px solid #C0C0C0' }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid #D9D3C3', borderRadius: '6px 6px 0 0', padding: '16px 8px', borderBottom: '4px solid #C9C6BC' }}>
                     <div style={{ fontSize: '1.5rem' }}>🥈</div>
-                    <div style={{ color: 'white', fontWeight: 700, fontSize: '0.85rem', marginTop: '4px' }}>{data.leaderboard[1]?.name}</div>
-                    <div style={{ color: '#C0C0C0', fontWeight: 800, fontSize: '1.1rem' }}>{data.leaderboard[1]?.score}</div>
+                    <div style={{ color: '#141A18', fontWeight: 700, fontSize: '0.85rem', marginTop: '4px' }}>{data.leaderboard[1]?.name}</div>
+                    <div style={{ color: '#4A524F', fontWeight: 800, fontSize: '1.1rem' }}>{data.leaderboard[1]?.score}</div>
                   </div>
                 </div>
                 {/* 1st */}
                 <div style={{ textAlign: 'center', flex: 1 }}>
-                  <div style={{ background: 'rgba(232,117,10,0.2)', borderRadius: '12px 12px 0 0', padding: '24px 8px', borderBottom: '4px solid #FFD700' }}>
+                  <div style={{ background: '#FFFFFF', border: '1.5px solid #141A18', borderRadius: '6px 6px 0 0', padding: '24px 8px', borderBottom: '4px solid #E3A52B' }}>
                     <div style={{ fontSize: '2rem' }}>🥇</div>
-                    <div style={{ color: 'white', fontWeight: 800, fontSize: '0.9rem', marginTop: '4px' }}>{data.leaderboard[0]?.name}</div>
-                    <div style={{ color: '#FFD700', fontWeight: 900, fontSize: '1.3rem' }}>{data.leaderboard[0]?.score}</div>
+                    <div style={{ color: '#141A18', fontWeight: 800, fontSize: '0.9rem', marginTop: '4px' }}>{data.leaderboard[0]?.name}</div>
+                    <div style={{ color: '#9A6A0E', fontWeight: 900, fontSize: '1.3rem' }}>{data.leaderboard[0]?.score}</div>
                   </div>
                 </div>
                 {/* 3rd */}
                 <div style={{ textAlign: 'center', flex: 1 }}>
-                  <div style={{ background: 'rgba(255,255,255,0.1)', borderRadius: '12px 12px 0 0', padding: '12px 8px', borderBottom: '4px solid #CD7F32' }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid #D9D3C3', borderRadius: '6px 6px 0 0', padding: '12px 8px', borderBottom: '4px solid #B5784A' }}>
                     <div style={{ fontSize: '1.3rem' }}>🥉</div>
-                    <div style={{ color: 'white', fontWeight: 700, fontSize: '0.85rem', marginTop: '4px' }}>{data.leaderboard[2]?.name}</div>
-                    <div style={{ color: '#CD7F32', fontWeight: 800, fontSize: '1rem' }}>{data.leaderboard[2]?.score}</div>
+                    <div style={{ color: '#141A18', fontWeight: 700, fontSize: '0.85rem', marginTop: '4px' }}>{data.leaderboard[2]?.name}</div>
+                    <div style={{ color: '#8A5A34', fontWeight: 800, fontSize: '1rem' }}>{data.leaderboard[2]?.score}</div>
                   </div>
                 </div>
               </div>
@@ -73,7 +73,7 @@ export default function Leaderboard() {
                 <div key={i} style={{
                   display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px',
                   borderBottom: i < data.leaderboard.length - 1 ? '1px solid var(--border)' : 'none',
-                  background: i < 3 ? `rgba(232,117,10,${0.05 - i * 0.01})` : 'white'
+                  background: i < 3 ? `rgba(29,79,71,${0.05 - i * 0.01})` : 'white'
                 }}>
                   <span className={`rank-badge rank-${i < 3 ? i + 1 : 'other'}`}>{i + 1}</span>
                   <div style={{ flex: 1 }}>
@@ -81,7 +81,7 @@ export default function Leaderboard() {
                     {s.telegram_username && <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>@{s.telegram_username}</div>}
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontWeight: 800, color: 'var(--saffron)', fontSize: '1rem' }}>{s.score}/{s.total}</div>
+                    <div style={{ fontWeight: 800, color: 'var(--saffron)', fontSize: '1rem' }}>{s.score}/{s.total_marks || s.total}</div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{s.accuracy}% • {formatTime(s.time_taken)}</div>
                   </div>
                 </div>

@@ -57,9 +57,9 @@ export default function StudentDashboard() {
   var TYPE_LABEL = { daily: 'Daily', diagnostic: 'Diagnostic', weekly: 'Weekly', grand: 'Grand' }
 
   if (loading) return (
-    <div style={{ minHeight: '100vh', background: '#0F0F1A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ width: '40px', height: '40px', border: '3px solid rgba(232,117,10,0.3)', borderTop: '3px solid #E8750A', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
-      <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem' }}>Loading...</p>
+    <div style={{ minHeight: '100vh', background: '#FAF8F2', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '16px' }}>
+      <div style={{ width: '40px', height: '40px', border: '3px solid rgba(227,165,43,0.3)', borderTop: '3px solid #E3A52B', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
+      <p style={{ color: '#4A524F', fontSize: '0.9rem' }}>Loading...</p>
       <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
     </div>
   )
@@ -69,19 +69,19 @@ export default function StudentDashboard() {
   var doneTests = tests.filter(function(t) { return t.already_attempted })
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0F0F1A', fontFamily: 'Inter, sans-serif', paddingBottom: '80px' }}>
+    <div style={{ minHeight: '100vh', background: '#FAF8F2', fontFamily: "'Hind',sans-serif", paddingBottom: '80px' }}>
 
       {/* Header */}
       <div style={{
-        background: 'linear-gradient(135deg, #1A1A2E, #16213E)',
+        background: '#141A18',
         padding: '16px 20px 20px',
-        borderBottom: '1px solid rgba(255,255,255,0.08)'
+        borderBottom: '3px solid #E3A52B'
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div style={{
-              width: '42px', height: '42px', borderRadius: '12px',
-              background: student ? student.avatar_color : '#E8750A',
+              width: '42px', height: '42px', borderRadius: '5px',
+              background: (student && student.avatar_color && student.avatar_color.toUpperCase() !== '#E8750A') ? student.avatar_color : '#1D4F47',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontWeight: 800, color: 'white', fontSize: '1rem'
             }}>
@@ -96,7 +96,7 @@ export default function StudentDashboard() {
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
             {s.streak > 0 && (
-              <div style={{ background: 'rgba(232,117,10,0.2)', border: '1px solid rgba(232,117,10,0.4)', borderRadius: '20px', padding: '4px 10px', fontSize: '0.78rem', color: '#E8750A', fontWeight: 600 }}>
+              <div style={{ background: 'rgba(227,165,43,0.2)', border: '1px solid rgba(227,165,43,0.4)', borderRadius: '8px', padding: '4px 10px', fontSize: '0.78rem', color: '#E3A52B', fontWeight: 600 }}>
                 🔥 {s.streak} day streak
               </div>
             )}
@@ -112,16 +112,16 @@ export default function StudentDashboard() {
         {/* Stats Cards */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '20px' }}>
           {[
-            { label: 'Best Rank',    value: s.best_rank ? '#' + s.best_rank : '—', icon: '🏆', color: '#FFD700' },
-            { label: 'Avg Score',    value: (s.avg_score_pct || 0) + '%',           icon: '📊', color: '#E8750A' },
-            { label: 'Tests Diye',   value: s.total_tests || 0,                     icon: '📝', color: '#4CAF50' },
-            { label: 'Accuracy',     value: (s.accuracy   || 0) + '%',              icon: '🎯', color: '#2196F3' }
+            { label: 'Best Rank',    value: s.best_rank ? '#' + s.best_rank : '—', icon: '🏆', color: '#9A6A0E' },
+            { label: 'Avg Score',    value: (s.avg_score_pct || 0) + '%',           icon: '📊', color: '#9A6A0E' },
+            { label: 'Tests Diye',   value: s.total_tests || 0,                     icon: '📝', color: '#2F7A4D' },
+            { label: 'Accuracy',     value: (s.accuracy   || 0) + '%',              icon: '🎯', color: '#2B4C7E' }
           ].map(function(card) {
             return (
               <div key={card.label} style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                borderRadius: '12px', padding: '14px',
+                background: '#FFFFFF',
+                border: '1px solid #D9D3C3',
+                borderRadius: '5px', padding: '14px',
                 display: 'flex', alignItems: 'center', gap: '10px'
               }}>
                 <div style={{ fontSize: '1.6rem' }}>{card.icon}</div>
@@ -129,7 +129,7 @@ export default function StudentDashboard() {
                   <div style={{ color: card.color, fontWeight: 800, fontSize: '1.3rem', lineHeight: 1 }}>
                     {card.value}
                   </div>
-                  <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.72rem', marginTop: '3px' }}>
+                  <div style={{ color: '#6B716B', fontSize: '0.72rem', marginTop: '3px' }}>
                     {card.label}
                   </div>
                 </div>
@@ -142,37 +142,37 @@ export default function StudentDashboard() {
         {liveTests.length > 0 && (
           <div style={{ marginBottom: '24px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-              <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#F44336', animation: 'pulse 1.5s infinite' }} />
-              <span style={{ color: 'white', fontWeight: 700, fontSize: '0.95rem' }}>Live Tests</span>
+              <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#A81E1E', animation: 'pulse 1.5s infinite' }} />
+              <span style={{ color: '#141A18', fontWeight: 700, fontSize: '0.95rem' }}>Live Tests</span>
               <style>{`@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }`}</style>
             </div>
 
             {liveTests.map(function(t) {
               return (
                 <div key={t._id} style={{
-                  background: 'linear-gradient(135deg, rgba(232,117,10,0.15), rgba(232,117,10,0.05))',
-                  border: '1px solid rgba(232,117,10,0.3)',
-                  borderRadius: '14px', padding: '16px', marginBottom: '10px'
+                  background: 'linear-gradient(135deg, rgba(227,165,43,0.15), rgba(227,165,43,0.05))',
+                  border: '1px solid rgba(227,165,43,0.3)',
+                  borderRadius: '6px', padding: '16px', marginBottom: '10px'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '10px' }}>
                     <div>
-                      <span style={{ background: 'rgba(232,117,10,0.2)', color: '#E8750A', fontSize: '0.72rem', fontWeight: 600, padding: '3px 8px', borderRadius: '6px' }}>
+                      <span style={{ background: 'rgba(227,165,43,0.2)', color: '#9A6A0E', fontSize: '0.72rem', fontWeight: 600, padding: '3px 8px', borderRadius: '6px' }}>
                         {TYPE_EMOJI[t.type]} {TYPE_LABEL[t.type]}
                       </span>
-                      <div style={{ color: 'white', fontWeight: 700, fontSize: '0.95rem', marginTop: '6px' }}>{t.title}</div>
+                      <div style={{ color: '#141A18', fontWeight: 700, fontSize: '0.95rem', marginTop: '6px' }}>{t.title}</div>
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: '16px', marginBottom: '12px' }}>
-                    <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.78rem' }}>⏱ {t.duration} min</span>
-                    <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.78rem' }}>❓ {Math.round((t.total_marks || 0) / (t.correct_marks || 4))} Qs</span>
-                    <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.78rem' }}>🏆 {t.total_marks} marks</span>
+                    <span style={{ color: '#4A524F', fontSize: '0.78rem' }}>⏱ {t.duration} min</span>
+                    <span style={{ color: '#4A524F', fontSize: '0.78rem' }}>❓ {Math.round((t.total_marks || 0) / (t.correct_marks || 4))} Qs</span>
+                    <span style={{ color: '#4A524F', fontSize: '0.78rem' }}>🏆 {t.total_marks} marks</span>
                   </div>
                   <Link to={'/test/' + t.link_token} style={{
                     display: 'block', textAlign: 'center', padding: '11px',
-                    background: '#E8750A', borderRadius: '10px',
-                    color: 'white', fontWeight: 700, fontSize: '0.9rem',
+                    background: '#E3A52B', borderRadius: '4px',
+                    color: '#141A18', fontWeight: 700, fontSize: '0.9rem',
                     textDecoration: 'none',
-                    boxShadow: '0 4px 12px rgba(232,117,10,0.4)'
+                    boxShadow: '0 4px 12px rgba(227,165,43,0.4)'
                   }}>
                     🚀 अभी Attempt करें
                   </Link>
@@ -185,24 +185,24 @@ export default function StudentDashboard() {
         {/* Completed Tests */}
         {doneTests.length > 0 && (
           <div style={{ marginBottom: '24px' }}>
-            <div style={{ color: 'rgba(255,255,255,0.6)', fontWeight: 700, fontSize: '0.88rem', marginBottom: '10px' }}>
+            <div style={{ color: '#4A524F', fontWeight: 700, fontSize: '0.88rem', marginBottom: '10px' }}>
               ✅ Completed Tests
             </div>
             {doneTests.slice(0, 3).map(function(t) {
               return (
                 <div key={t._id} style={{
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                  borderRadius: '10px', padding: '12px 14px', marginBottom: '8px',
+                  background: '#FFFFFF',
+                  border: '1px solid #D9D3C3',
+                  borderRadius: '4px', padding: '12px 14px', marginBottom: '8px',
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                 }}>
                   <div>
-                    <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.88rem', fontWeight: 600 }}>{t.title}</div>
-                    <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.72rem', marginTop: '3px' }}>
+                    <div style={{ color: '#2A322F', fontSize: '0.88rem', fontWeight: 600 }}>{t.title}</div>
+                    <div style={{ color: '#6B716B', fontSize: '0.72rem', marginTop: '3px' }}>
                       {TYPE_EMOJI[t.type]} Attempted
                     </div>
                   </div>
-                  <span style={{ background: 'rgba(76,175,80,0.2)', color: '#4CAF50', fontSize: '0.72rem', fontWeight: 600, padding: '4px 10px', borderRadius: '20px' }}>
+                  <span style={{ background: 'rgba(47,122,77,0.2)', color: '#2F7A4D', fontSize: '0.72rem', fontWeight: 600, padding: '4px 10px', borderRadius: '8px' }}>
                     Done ✓
                   </span>
                 </div>
@@ -215,39 +215,39 @@ export default function StudentDashboard() {
         {stats && stats.recent && stats.recent.length > 0 && (
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-              <span style={{ color: 'rgba(255,255,255,0.6)', fontWeight: 700, fontSize: '0.88rem' }}>📋 Recent Results</span>
-              <Link to="/student/history" style={{ color: '#E8750A', fontSize: '0.78rem', textDecoration: 'none' }}>Sab dekhen →</Link>
+              <span style={{ color: '#4A524F', fontWeight: 700, fontSize: '0.88rem' }}>📋 Recent Results</span>
+              <Link to="/student/history" style={{ color: '#9A6A0E', fontSize: '0.78rem', textDecoration: 'none' }}>Sab dekhen →</Link>
             </div>
             {stats.recent.map(function(r) {
               var pct = r.total_marks > 0 ? Math.round((r.score / r.total_marks) * 100) : 0
               return (
                 <Link key={r._id} to={'/result/' + r._id} style={{ textDecoration: 'none' }}>
                   <div style={{
-                    background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.07)',
-                    borderRadius: '12px', padding: '14px', marginBottom: '8px'
+                    background: '#FFFFFF',
+                    border: '1px solid #D9D3C3',
+                    borderRadius: '5px', padding: '14px', marginBottom: '8px'
                   }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                      <div style={{ color: 'white', fontWeight: 600, fontSize: '0.88rem' }}>{r.title}</div>
-                      <div style={{ color: '#E8750A', fontWeight: 800, fontSize: '1rem' }}>
-                        {r.score}<span style={{ color: 'rgba(255,255,255,0.3)', fontWeight: 400, fontSize: '0.8rem' }}>/{r.total_marks}</span>
+                      <div style={{ color: '#141A18', fontWeight: 600, fontSize: '0.88rem' }}>{r.title}</div>
+                      <div style={{ color: '#9A6A0E', fontWeight: 800, fontSize: '1rem' }}>
+                        {r.score}<span style={{ color: '#6B716B', fontWeight: 400, fontSize: '0.8rem' }}>/{r.total_marks}</span>
                       </div>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div style={{ display: 'flex', gap: '10px' }}>
-                        <span style={{ color: '#4CAF50', fontSize: '0.75rem' }}>✅ {r.correct}</span>
-                        <span style={{ color: '#F44336', fontSize: '0.75rem' }}>❌ {r.incorrect}</span>
-                        <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.75rem' }}>Rank #{r.rank}</span>
+                        <span style={{ color: '#2F7A4D', fontSize: '0.75rem' }}>✅ {r.correct}</span>
+                        <span style={{ color: '#A81E1E', fontSize: '0.75rem' }}>❌ {r.incorrect}</span>
+                        <span style={{ color: '#6B716B', fontSize: '0.75rem' }}>Rank #{r.rank}</span>
                       </div>
                       <span style={{
-                        background: pct >= 60 ? 'rgba(76,175,80,0.2)' : 'rgba(244,67,54,0.2)',
-                        color: pct >= 60 ? '#4CAF50' : '#F44336',
+                        background: pct >= 60 ? 'rgba(47,122,77,0.2)' : 'rgba(168,30,30,0.2)',
+                        color: pct >= 60 ? '#2F7A4D' : '#A81E1E',
                         padding: '3px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 600
                       }}>{pct}%</span>
                     </div>
                     {/* Progress bar */}
-                    <div style={{ background: 'rgba(255,255,255,0.08)', borderRadius: '4px', height: '4px', marginTop: '10px', overflow: 'hidden' }}>
-                      <div style={{ width: pct + '%', background: pct >= 60 ? '#4CAF50' : '#E8750A', height: '100%', borderRadius: '4px', transition: 'width 0.5s' }} />
+                    <div style={{ background: '#ECE7DA', borderRadius: '4px', height: '4px', marginTop: '10px', overflow: 'hidden' }}>
+                      <div style={{ width: pct + '%', background: pct >= 60 ? '#2F7A4D' : '#E3A52B', height: '100%', borderRadius: '4px', transition: 'width 0.5s' }} />
                     </div>
                   </div>
                 </Link>
@@ -260,10 +260,10 @@ export default function StudentDashboard() {
         {(!stats || !stats.recent || stats.recent.length === 0) && liveTests.length === 0 && (
           <div style={{ textAlign: 'center', padding: '40px 20px' }}>
             <div style={{ fontSize: '3rem', marginBottom: '12px' }}>📚</div>
-            <div style={{ color: 'rgba(255,255,255,0.6)', fontWeight: 600, marginBottom: '8px' }}>
+            <div style={{ color: '#4A524F', fontWeight: 600, marginBottom: '8px' }}>
               Koi test abhi available nahi hai
             </div>
-            <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.85rem' }}>
+            <div style={{ color: '#6B716B', fontSize: '0.85rem' }}>
               Telegram channel join karein — test launch hone pe notification milega
             </div>
           </div>
@@ -273,8 +273,8 @@ export default function StudentDashboard() {
       {/* Bottom Navigation */}
       <div style={{
         position: 'fixed', bottom: 0, left: 0, right: 0,
-        background: 'rgba(15,15,26,0.95)',
-        borderTop: '1px solid rgba(255,255,255,0.08)',
+        background: 'rgba(20,26,24,0.95)',
+        borderTop: '3px solid #E3A52B',
         display: 'flex', backdropFilter: 'blur(10px)',
         paddingBottom: 'env(safe-area-inset-bottom)'
       }}>
@@ -292,7 +292,7 @@ export default function StudentDashboard() {
                 flex: 1, display: 'flex', flexDirection: 'column',
                 alignItems: 'center', justifyContent: 'center',
                 padding: '10px 4px', textDecoration: 'none',
-                color: isActive ? '#E8750A' : 'rgba(255,255,255,0.3)',
+                color: isActive ? '#E3A52B' : 'rgba(255,255,255,0.3)',
                 transition: 'color 0.2s'
               }}>
               <span style={{ fontSize: '1.2rem' }}>{item.icon}</span>

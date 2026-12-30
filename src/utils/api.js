@@ -1,5 +1,5 @@
 // =============================================================================
-// src/utils/api.js — Ayurthon Frontend Network Layer
+// src/utils/api.js — Samhita Shots Frontend Network Layer (formerly Ayurthon)
 // Auth: x-admin-token (admin) | x-student-token (student)
 // NO JWT, NO Bearer — custom Base64 token (PROJECT_HANDOFF.md)
 // localStorage keys: "admin_token" | "ayurthon_student_token"

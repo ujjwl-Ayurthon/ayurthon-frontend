@@ -31,7 +31,7 @@ export default function StudentTests() {
 
   var TYPE_EMOJI = { daily: '📅', diagnostic: '🩺', weekly: '📆', grand: '🏆' }
   var TYPE_LABEL = { daily: 'Daily CBT', diagnostic: 'Diagnostic', weekly: 'Weekly CBT', grand: 'Grand Test' }
-  var TYPE_COLOR = { daily: '#E8750A', diagnostic: '#2D6A4F', weekly: '#1565C0', grand: '#6A1B9A' }
+  var TYPE_COLOR = { daily: '#9A6A0E', diagnostic: '#1D4F47', weekly: '#2B4C7E', grand: '#5B3A6E' }
 
   var liveTests = tests.filter(function(t) { return !t.already_attempted })
   var doneTests = tests.filter(function(t) { return t.already_attempted })
@@ -56,10 +56,10 @@ export default function StudentTests() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0F0F1A', fontFamily: 'Inter, sans-serif', paddingBottom: '80px' }}>
+    <div style={{ minHeight: '100vh', background: '#FAF8F2', fontFamily: "'Hind',sans-serif", paddingBottom: '80px' }}>
 
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg, #1A1A2E, #16213E)', padding: '20px 16px 0', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+      <div style={{ background: '#141A18', padding: '20px 16px 0', borderBottom: '3px solid #E3A52B' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <button onClick={function() { navigate('/student/dashboard') }}
             style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', cursor: 'pointer', fontSize: '1.2rem', padding: 0 }}>
@@ -78,9 +78,9 @@ export default function StudentTests() {
             return (
               <button key={t.key} onClick={function() { setTab(t.key) }} style={{
                 flex: 1, padding: '12px', border: 'none', background: 'transparent',
-                color: isActive ? '#E8750A' : 'rgba(255,255,255,0.4)',
+                color: isActive ? '#E3A52B' : 'rgba(255,255,255,0.4)',
                 fontWeight: isActive ? 700 : 500, fontSize: '0.88rem', cursor: 'pointer',
-                borderBottom: isActive ? '2px solid #E8750A' : '2px solid transparent',
+                borderBottom: isActive ? '2px solid #E3A52B' : '2px solid transparent',
                 transition: 'all 0.2s'
               }}>
                 {t.label}
@@ -94,7 +94,7 @@ export default function StudentTests() {
 
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', padding: '60px' }}>
-            <div style={{ width: '36px', height: '36px', border: '3px solid rgba(232,117,10,0.3)', borderTop: '3px solid #E8750A', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
+            <div style={{ width: '36px', height: '36px', border: '3px solid rgba(227,165,43,0.3)', borderTop: '3px solid #E3A52B', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
             <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
           </div>
         ) : tab === 'live' ? (
@@ -103,23 +103,23 @@ export default function StudentTests() {
           liveTests.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '60px 20px' }}>
               <div style={{ fontSize: '3rem', marginBottom: '12px' }}>📭</div>
-              <div style={{ color: 'rgba(255,255,255,0.6)', fontWeight: 600, marginBottom: '8px' }}>
+              <div style={{ color: '#4A524F', fontWeight: 600, marginBottom: '8px' }}>
                 Abhi koi test available nahi hai
               </div>
-              <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.85rem', lineHeight: '1.6' }}>
+              <div style={{ color: '#6B716B', fontSize: '0.85rem', lineHeight: '1.6' }}>
                 Telegram channel join karein — test launch hone pe notification milega
               </div>
             </div>
           ) : (
             liveTests.map(function(t) {
               var tLeft  = timeLeft(t.expires_at)
-              var color  = TYPE_COLOR[t.type] || '#E8750A'
+              var color  = TYPE_COLOR[t.type] || '#E3A52B'
               var qCount = Math.round((t.total_marks || 0) / (t.correct_marks || 4))
               return (
                 <div key={t._id} style={{
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: '16px', padding: '18px', marginBottom: '12px',
+                  background: '#FFFFFF',
+                  border: '1px solid #D9D3C3',
+                  borderRadius: '6px', padding: '18px', marginBottom: '12px',
                   borderLeft: '3px solid ' + color
                 }}>
                   {/* Type badge + expiry */}
@@ -127,19 +127,19 @@ export default function StudentTests() {
                     <span style={{
                       background: color + '22', color: color,
                       fontSize: '0.72rem', fontWeight: 700,
-                      padding: '4px 10px', borderRadius: '20px'
+                      padding: '4px 10px', borderRadius: '8px'
                     }}>
                       {TYPE_EMOJI[t.type]} {TYPE_LABEL[t.type]}
                     </span>
                     {tLeft && (
-                      <span style={{ color: tLeft === 'Expired' ? '#F44336' : 'rgba(255,255,255,0.4)', fontSize: '0.72rem' }}>
+                      <span style={{ color: tLeft === 'Expired' ? '#A81E1E' : 'rgba(255,255,255,0.4)', fontSize: '0.72rem' }}>
                         ⏰ {tLeft}
                       </span>
                     )}
                   </div>
 
                   {/* Title */}
-                  <div style={{ color: 'white', fontWeight: 700, fontSize: '1rem', marginBottom: '10px', lineHeight: '1.4' }}>
+                  <div style={{ color: '#141A18', fontWeight: 700, fontSize: '1rem', marginBottom: '10px', lineHeight: '1.4' }}>
                     {t.title}
                   </div>
 
@@ -152,24 +152,24 @@ export default function StudentTests() {
                       { icon: '➕', val: '+' + (t.correct_marks || 4) + ' / -' + (t.negative_marks || 1) }
                     ].map(function(s, i) {
                       return (
-                        <div key={i} style={{ flex: 1, textAlign: 'center', padding: '8px 4px', background: 'rgba(255,255,255,0.04)', borderRadius: i === 0 ? '8px 0 0 8px' : i === 3 ? '0 8px 8px 0' : '0', borderRight: i < 3 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
+                        <div key={i} style={{ flex: 1, textAlign: 'center', padding: '8px 4px', background: '#FFFFFF', borderRadius: i === 0 ? '8px 0 0 8px' : i === 3 ? '0 8px 8px 0' : '0', borderRight: i < 3 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
                           <div style={{ fontSize: '0.9rem' }}>{s.icon}</div>
-                          <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.7rem', marginTop: '3px', fontWeight: 600 }}>{s.val}</div>
+                          <div style={{ color: '#2A322F', fontSize: '0.7rem', marginTop: '3px', fontWeight: 600 }}>{s.val}</div>
                         </div>
                       )
                     })}
                   </div>
 
                   {/* Published time */}
-                  <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.72rem', marginBottom: '12px' }}>
+                  <div style={{ color: '#6B716B', fontSize: '0.72rem', marginBottom: '12px' }}>
                     Published: {toIST(t.published_at)}
                   </div>
 
                   {/* Attempt button */}
                   <Link to={'/test/' + t.link_token} style={{
                     display: 'block', textAlign: 'center',
-                    padding: '13px', borderRadius: '10px',
-                    background: color, color: 'white',
+                    padding: '13px', borderRadius: '4px',
+                    background: color, color: '#141A18',
                     fontWeight: 700, fontSize: '0.95rem',
                     textDecoration: 'none',
                     boxShadow: '0 4px 16px ' + color + '44'
@@ -187,19 +187,19 @@ export default function StudentTests() {
           doneTests.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '60px 20px' }}>
               <div style={{ fontSize: '3rem', marginBottom: '12px' }}>📋</div>
-              <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.9rem' }}>
+              <div style={{ color: '#6B716B', fontSize: '0.9rem' }}>
                 Abhi koi test complete nahi kiya
               </div>
             </div>
           ) : (
             doneTests.map(function(t) {
-              var color  = TYPE_COLOR[t.type] || '#E8750A'
+              var color  = TYPE_COLOR[t.type] || '#E3A52B'
               var qCount = Math.round((t.total_marks || 0) / (t.correct_marks || 4))
               return (
                 <div key={t._id} style={{
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                  borderRadius: '14px', padding: '16px', marginBottom: '10px',
+                  background: '#FFFFFF',
+                  border: '1px solid #D9D3C3',
+                  borderRadius: '6px', padding: '16px', marginBottom: '10px',
                   borderLeft: '3px solid rgba(255,255,255,0.1)'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
@@ -207,15 +207,15 @@ export default function StudentTests() {
                       <span style={{ background: color + '22', color: color, fontSize: '0.7rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px' }}>
                         {TYPE_EMOJI[t.type]} {TYPE_LABEL[t.type]}
                       </span>
-                      <div style={{ color: 'rgba(255,255,255,0.8)', fontWeight: 600, fontSize: '0.9rem', marginTop: '6px' }}>
+                      <div style={{ color: '#2A322F', fontWeight: 600, fontSize: '0.9rem', marginTop: '6px' }}>
                         {t.title}
                       </div>
                     </div>
-                    <span style={{ background: 'rgba(76,175,80,0.15)', color: '#4CAF50', fontSize: '0.72rem', fontWeight: 700, padding: '5px 12px', borderRadius: '20px', flexShrink: 0 }}>
+                    <span style={{ background: 'rgba(47,122,77,0.15)', color: '#2F7A4D', fontSize: '0.72rem', fontWeight: 700, padding: '5px 12px', borderRadius: '8px', flexShrink: 0 }}>
                       ✅ Done
                     </span>
                   </div>
-                  <div style={{ display: 'flex', gap: '14px', fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)' }}>
+                  <div style={{ display: 'flex', gap: '14px', fontSize: '0.75rem', color: '#6B716B' }}>
                     <span>{qCount} Qs</span>
                     <span>{t.duration} min</span>
                     <span>{t.total_marks} marks</span>
@@ -228,7 +228,7 @@ export default function StudentTests() {
       </div>
 
       {/* Bottom Nav */}
-      <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, background: 'rgba(15,15,26,0.95)', borderTop: '1px solid rgba(255,255,255,0.08)', display: 'flex', backdropFilter: 'blur(10px)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, background: 'rgba(20,26,24,0.95)', borderTop: '3px solid #E3A52B', display: 'flex', backdropFilter: 'blur(10px)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
         {[
           { icon: '🏠', label: 'Home',     path: '/student/dashboard' },
           { icon: '📝', label: 'Tests',    path: '/student/tests',    active: true },
@@ -240,7 +240,7 @@ export default function StudentTests() {
               flex: 1, display: 'flex', flexDirection: 'column',
               alignItems: 'center', justifyContent: 'center',
               padding: '10px 4px', textDecoration: 'none',
-              color: item.active ? '#E8750A' : 'rgba(255,255,255,0.3)'
+              color: item.active ? '#E3A52B' : 'rgba(255,255,255,0.3)'
             }}>
               <span style={{ fontSize: '1.2rem' }}>{item.icon}</span>
               <span style={{ fontSize: '0.65rem', fontWeight: item.active ? 700 : 400, marginTop: '3px' }}>{item.label}</span>

@@ -50,8 +50,8 @@ export default function ResultPage() {
   }, [params.result_id])
 
   if (loadingRes) return (
-    <div style={{ minHeight: '100vh', background: '#0F0F1A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ width: '36px', height: '36px', border: '3px solid rgba(232,117,10,0.3)', borderTop: '3px solid #E8750A', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
+    <div style={{ minHeight: '100vh', background: '#141A18', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '16px' }}>
+      <div style={{ width: '36px', height: '36px', border: '3px solid rgba(29,79,71,0.3)', borderTop: '3px solid #1D4F47', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
       <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
       <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem' }}>Result load ho raha hai...</p>
     </div>
@@ -105,9 +105,9 @@ export default function ResultPage() {
 
   function getGrade() {
     if (accuracy >= 90) return { label: 'Excellent! 🏆', color: '#FFD700' }
-    if (accuracy >= 75) return { label: 'Very Good! 🌟', color: '#4CAF50' }
+    if (accuracy >= 75) return { label: 'Very Good! 🌟', color: '#2F7A4D' }
     if (accuracy >= 60) return { label: 'Good 👍',        color: 'var(--saffron)' }
-    if (accuracy >= 40) return { label: 'Average 📚',     color: '#E67E22' }
+    if (accuracy >= 40) return { label: 'Average 📚',     color: '#1D4F47' }
     return { label: 'Need Practice 💪', color: 'var(--error)' }
   }
   var grade = getGrade()
@@ -135,10 +135,10 @@ export default function ResultPage() {
   })
 
   var tabList = [
-    { key: 'all',     label: 'All ('          + answers.length      + ')', color: '#1A1A2E' },
+    { key: 'all',     label: 'All ('          + answers.length      + ')', color: '#141A18' },
     { key: 'correct', label: '✅ Correct ('   + correctItems.length + ')', color: 'var(--success)' },
     { key: 'wrong',   label: '❌ Wrong ('     + wrongItems.length   + ')', color: 'var(--error)' },
-    { key: 'skipped', label: '⬜ Skipped ('   + skippedItems.length + ')', color: '#E67E22' }
+    { key: 'skipped', label: '⬜ Skipped ('   + skippedItems.length + ')', color: '#1D4F47' }
   ]
 
   var displayItems = tab === 'correct' ? correctItems
@@ -153,22 +153,22 @@ export default function ResultPage() {
     var num       = item.idx + 1
     var isSkipped = a.is_skipped
     var isCorrect = a.is_correct
-    var borderCol = isSkipped ? '#F0C040' : isCorrect ? '#4CAF50' : '#F44336'
-    var bgCol     = isSkipped ? '#FFFDF0' : isCorrect ? '#F0FFF4' : '#FFF5F5'
+    var borderCol = isSkipped ? '#E3A52B' : isCorrect ? '#2F7A4D' : '#A81E1E'
+    var bgCol     = isSkipped ? '#FBF1D9' : isCorrect ? '#E3EFE7' : '#F8E8E5'
 
     return (
-      <div style={{ border: '1.5px solid ' + borderCol, borderRadius: '12px', padding: '16px', marginBottom: '12px', background: bgCol }}>
+      <div style={{ border: '1.5px solid ' + borderCol, borderRadius: '5px', padding: '16px', marginBottom: '12px', background: bgCol }}>
         <div style={{ display: 'flex', gap: '8px', marginBottom: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
           <span style={{
-            background: isSkipped ? '#FFF3CD' : isCorrect ? '#D4EDDA' : '#FDE8E8',
-            color:      isSkipped ? '#856404' : isCorrect ? '#155724' : '#721C24',
-            fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '20px'
+            background: isSkipped ? '#FBF1D9' : isCorrect ? '#E3EFE7' : '#F8E8E5',
+            color:      isSkipped ? '#7A5408' : isCorrect ? '#1D4F47' : '#7E1616',
+            fontSize: '0.72rem', fontWeight: 700, padding: '3px 10px', borderRadius: '8px'
           }}>
             {isSkipped ? '⬜ Skipped' : isCorrect ? '✅ Correct' : '❌ Wrong'}
           </span>
           <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Q{num}</span>
           {q && q.type && (
-            <span style={{ background: '#F0F4FF', color: '#3730A3', fontSize: '0.68rem', padding: '2px 8px', borderRadius: '6px' }}>
+            <span style={{ background: '#E8EDF4', color: '#2B4C7E', fontSize: '0.68rem', padding: '2px 8px', borderRadius: '6px' }}>
               {q.type.replace(/_/g, ' ')}
             </span>
           )}
@@ -176,7 +176,7 @@ export default function ResultPage() {
 
         {q ? (
           <>
-            <p className="deva" style={{ fontSize: '0.95rem', lineHeight: '1.9', marginBottom: '14px', fontWeight: 500, color: '#1A1A2E' }}>
+            <p className="deva" style={{ fontSize: '0.95rem', lineHeight: '1.9', marginBottom: '14px', fontWeight: 500, color: '#141A18' }}>
               {q.text}
             </p>
             {q.options && Object.entries(q.options).map(function(entry) {
@@ -185,9 +185,9 @@ export default function ResultPage() {
               var isChosen = key === a.selected_option
               return (
                 <div key={key} className="deva" style={{
-                  padding: '9px 14px', marginBottom: '7px', borderRadius: '9px', fontSize: '0.9rem',
-                  border:     '2px solid ' + (isRight ? '#4CAF50' : isChosen ? '#F44336' : '#E5E5E0'),
-                  background: isRight ? '#D4EDDA' : isChosen ? '#FDE8E8' : 'white',
+                  padding: '9px 14px', marginBottom: '7px', borderRadius: '4px', fontSize: '0.9rem',
+                  border:     '2px solid ' + (isRight ? '#2F7A4D' : isChosen ? '#A81E1E' : '#D9D3C3'),
+                  background: isRight ? '#E3EFE7' : isChosen ? '#F8E8E5' : 'white',
                   fontWeight: (isRight || isChosen) ? 600 : 400
                 }}>
                   {isRight && isChosen  ? '✅ ' : ''}
@@ -195,14 +195,14 @@ export default function ResultPage() {
                   {!isRight && isChosen ? '❌ ' : ''}
                   {!isRight && !isChosen ? '○ ' : ''}
                   <strong>{key}.</strong> {val}
-                  {isRight && !isChosen  && <span style={{ fontSize: '0.7rem', color: '#155724', marginLeft: '8px' }}>(सही उत्तर)</span>}
-                  {isChosen && !isRight  && <span style={{ fontSize: '0.7rem', color: '#721C24', marginLeft: '8px' }}>(आपका उत्तर)</span>}
-                  {isRight  && isChosen  && <span style={{ fontSize: '0.7rem', color: '#155724', marginLeft: '8px' }}>(सही ✓)</span>}
+                  {isRight && !isChosen  && <span style={{ fontSize: '0.7rem', color: '#1D4F47', marginLeft: '8px' }}>(सही उत्तर)</span>}
+                  {isChosen && !isRight  && <span style={{ fontSize: '0.7rem', color: '#7E1616', marginLeft: '8px' }}>(आपका उत्तर)</span>}
+                  {isRight  && isChosen  && <span style={{ fontSize: '0.7rem', color: '#1D4F47', marginLeft: '8px' }}>(सही ✓)</span>}
                 </div>
               )
             })}
             {q.explanation && (
-              <div style={{ marginTop: '10px', padding: '10px 14px', background: 'rgba(232,117,10,0.08)', borderRadius: '8px', fontSize: '0.85rem', borderLeft: '3px solid var(--saffron)' }}>
+              <div style={{ marginTop: '10px', padding: '10px 14px', background: 'rgba(29,79,71,0.08)', borderRadius: '8px', fontSize: '0.85rem', borderLeft: '3px solid var(--saffron)' }}>
                 💡 <strong>व्याख्या:</strong> <span className="deva">{q.explanation}</span>
               </div>
             )}
@@ -213,8 +213,8 @@ export default function ResultPage() {
         ) : (
           <div style={{ padding: '10px', background: 'white', borderRadius: '8px', fontSize: '0.88rem' }}>
             <div style={{ display: 'flex', gap: '20px' }}>
-              <span>Your answer: <strong style={{ color: isCorrect ? '#4CAF50' : isSkipped ? '#E67E22' : '#F44336' }}>{a.selected_option || '— (Skipped)'}</strong></span>
-              <span>Correct: <strong style={{ color: '#4CAF50' }}>{a.correct_option}</strong></span>
+              <span>Your answer: <strong style={{ color: isCorrect ? '#2F7A4D' : isSkipped ? '#1D4F47' : '#A81E1E' }}>{a.selected_option || '— (Skipped)'}</strong></span>
+              <span>Correct: <strong style={{ color: '#2F7A4D' }}>{a.correct_option}</strong></span>
             </div>
           </div>
         )}
@@ -225,13 +225,13 @@ export default function ResultPage() {
   var isStudentLoggedIn = !!localStorage.getItem('ayurthon_student_token')
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F8F9FA' }}>
+    <div style={{ minHeight: '100vh', background: '#F2EEE2' }}>
 
       {/* Header */}
       <div style={{ background: 'var(--dark)', color: 'white', padding: '14px 20px', display: 'flex', alignItems: 'center', gap: '12px', position: 'sticky', top: 0, zIndex: 10 }}>
-        <div style={{ fontSize: '1.1rem' }}>🌿</div>
+        <div className="ss-mark" style={{ width: '30px', height: '30px', fontSize: '12px' }}>SS</div>
         <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 700, color: 'var(--saffron)', fontSize: '0.9rem' }}>Ayurthon — Result</div>
+          <div className="ss-word" style={{ color: '#E3A52B', fontSize: '0.85rem' }}>Samhita Shots — Result</div>
           <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.4)' }}>{testTitle}</div>
         </div>
         {isStudentLoggedIn && (
@@ -260,9 +260,9 @@ export default function ResultPage() {
 
         {/* Stats */}
         <div className="stats-grid" style={{ marginBottom: '16px' }}>
-          <div className="stat-card"><div className="stat-number" style={{ color: '#4CAF50' }}>{correct}</div><div className="stat-label">✅ Correct</div></div>
-          <div className="stat-card"><div className="stat-number" style={{ color: '#F44336' }}>{incorrect}</div><div className="stat-label">❌ Wrong</div></div>
-          <div className="stat-card"><div className="stat-number" style={{ color: '#E67E22' }}>{unattempt}</div><div className="stat-label">⬜ Skipped</div></div>
+          <div className="stat-card"><div className="stat-number" style={{ color: '#2F7A4D' }}>{correct}</div><div className="stat-label">✅ Correct</div></div>
+          <div className="stat-card"><div className="stat-number" style={{ color: '#A81E1E' }}>{incorrect}</div><div className="stat-label">❌ Wrong</div></div>
+          <div className="stat-card"><div className="stat-number" style={{ color: '#1D4F47' }}>{unattempt}</div><div className="stat-label">⬜ Skipped</div></div>
           <div className="stat-card"><div className="stat-number">{accuracy}%</div><div className="stat-label">🎯 Accuracy</div></div>
         </div>
 
@@ -285,7 +285,7 @@ export default function ResultPage() {
             <span style={{ fontWeight: 700 }}>{accuracy}%</span>
           </div>
           <div style={{ background: 'var(--border)', borderRadius: '6px', height: '8px', overflow: 'hidden' }}>
-            <div style={{ width: accuracy + '%', background: accuracy >= 60 ? '#4CAF50' : '#F44336', height: '100%', borderRadius: '6px', transition: 'width 1s' }} />
+            <div style={{ width: accuracy + '%', background: accuracy >= 60 ? '#2F7A4D' : '#A81E1E', height: '100%', borderRadius: '6px', transition: 'width 1s' }} />
           </div>
         </div>
 

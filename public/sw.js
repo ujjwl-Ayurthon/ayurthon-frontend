@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ayurthon-v1';
+const CACHE_NAME = 'samhita-shots-v1';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -60,7 +60,7 @@ self.addEventListener('fetch', function(event) {
 // Push notifications support
 self.addEventListener('push', function(event) {
   var data = event.data ? event.data.json() : {};
-  var title = data.title || 'Ayurthon';
+  var title = data.title || 'Samhita Shots';
   var options = {
     body:    data.body    || 'Naya test available hai!',
     icon:    '/icons/icon-192.png',
