@@ -30,10 +30,10 @@ var DEFAULT_LIBRARY = [
 // LEDGER — platform facts (numbers yahan badal sakte hain)
 // ─────────────────────────────────────────────────────────────────────────────
 var LEDGER = [
-  { big: "+4", small: " / −1", label: "AIAPGET marking, strict integer scoring" },
-  { big: "देव", small: "", label: "Devanagari & Sanskrit render exactly as printed" },
-  { big: "4", small: " tabs", label: "Result: All · Correct · Wrong · Skipped" },
-  { big: "Rank", small: "", label: "Live leaderboard after every test" },
+  { title: "Marking +4 / −1",      label: "AIAPGET pattern: +4 correct, −1 wrong, 0 skipped. Strict integer scoring." },
+  { title: "Devanagari-native",    label: "Sanskrit and Hindi render exactly as printed." },
+  { title: "4-tab result",         label: "All · Correct · Wrong · Skipped, with every answer reviewed." },
+  { title: "Live rank",            label: "Your rank on the leaderboard after every test." },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -174,16 +174,19 @@ function Hero() {
 function Ledger() {
   return (
     <div className="ssl-ledger" aria-label="Platform facts">
-      <div className="wrap">
-        {LEDGER.map(function(l) {
+      <ol className="wrap">
+        {LEDGER.map(function(l, i) {
           return (
-            <div key={l.label} className="cell">
-              <div className={"big" + (l.big === "देव" ? " sa" : "")}>{l.big}<small>{l.small}</small></div>
-              <div className="lbl">{l.label}</div>
-            </div>
+            <li key={l.title} className="cell">
+              <span className="num">{i + 1}</span>
+              <div>
+                <div className="ttl">{l.title}</div>
+                <div className="lbl">{l.label}</div>
+              </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </div>
   );
 }
