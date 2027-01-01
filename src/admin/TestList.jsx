@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../utils/api'
+import { QTYPES, typeLabel } from '../qtags'
 
 var TYPE_EMOJI = { daily: '📅', diagnostic: '🩺', weekly: '📆', grand: '🏆' }
 var TYPE_LABEL = { daily: 'Daily CBT', diagnostic: 'Diagnostic Test', weekly: 'Weekly CBT', grand: 'Grand Test' }
@@ -378,7 +379,7 @@ export default function TestList() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
                       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                         <span className="badge" style={{ background: '#E8EDF4', color: '#2B4C7E' }}>Q{i + 1}</span>
-                        <span className="badge" style={{ background: '#FBF1D9', color: '#7A5408', fontSize: '0.7rem' }}>{q.type}</span>
+                        <span className="badge" style={{ background: '#FBF1D9', color: '#7A5408', fontSize: '0.7rem' }}>{typeLabel(q.type)}</span>
                         <span className="badge" style={{ background: 'var(--green-light)', color: 'var(--success)', fontSize: '0.7rem' }}>Ans: {q.correct_answer}</span>
                       </div>
                       <button
@@ -389,7 +390,7 @@ export default function TestList() {
                         ✏️ Edit
                       </button>
                     </div>
-                    <p className="deva" style={{ fontSize: '0.9rem', lineHeight: '1.8', marginBottom: '8px' }}>{q.text}</p>
+                    <p className="deva" style={{ fontSize: '0.9rem', lineHeight: '1.8', marginBottom: '8px', whiteSpace: 'pre-line' }}>{q.text}</p>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px' }}>
                       {q.options && Object.entries(q.options).map(function(entry) {
                         var k = entry[0], v = entry[1]
@@ -434,9 +435,7 @@ export default function TestList() {
             <div className="form-group">
               <label className="form-label">Question Type</label>
               <select className="form-control" value={editQData.type} onChange={function(e) { updateEditQ('type', e.target.value) }}>
-                <option value="mcq">MCQ</option>
-                <option value="assertion_reason">Assertion Reason</option>
-                <option value="match_following">Match Following</option>
+                {QTYPES.map(function(o) { return <option key={o.value} value={o.value}>{o.label}</option> })}
               </select>
             </div>
 

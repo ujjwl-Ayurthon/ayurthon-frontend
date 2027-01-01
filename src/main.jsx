@@ -12,6 +12,7 @@ import TestBuilder from './admin/TestBuilder'
 import TestList from './admin/TestList'
 import ResultsAdmin from './admin/ResultsAdmin'
 import Library from './admin/Library'
+import DailyQuiz from './admin/DailyQuiz'
 
 import StudentLogin from './student/StudentLogin'
 import StudentDashboard from './student/StudentDashboard'
@@ -60,6 +61,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="tests" element={<TestList />} />
           <Route path="results/:test_id" element={<ResultsAdmin />} />
           <Route path="library" element={<Library />} />
+          <Route path="daily" element={<DailyQuiz />} />
         </Route>
       </Routes>
     </BrowserRouter>

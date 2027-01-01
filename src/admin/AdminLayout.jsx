@@ -14,6 +14,7 @@ export default function AdminLayout() {
     { to: '/admin/questions', label: '📚 Bank'    },
     { to: '/admin/builder',   label: '🏗️ Builder' },
     { to: '/admin/tests',     label: '📋 Tests'   },
+    { to: '/admin/daily',     label: '📅 Daily'   },
     { to: '/admin/library',   label: '📖 Library' }
   ]
 
