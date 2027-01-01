@@ -97,7 +97,7 @@ function ResetPasswordModal(props) {
         <div style={{ marginBottom: "24px" }}>
           <div style={{ width: "48px", height: "48px", borderRadius: "6px", background: "rgba(227,165,43,0.12)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "14px" }}><RefreshCw size={22} color="#7A5408" /></div>
           <h2 style={{ fontFamily: "'Eczar',Georgia,serif", fontSize: "18px", fontWeight: "700", color: "#141A18", margin: "0 0 6px" }}>Reset Password</h2>
-          <p style={{ fontSize: "13px", color: "#4A524F", margin: "0" }}>Student: <strong>@{student.telegram_username}</strong> ({student.name || "—"})</p>
+          <p style={{ fontSize: "13px", color: "#4A524F", margin: "0" }}>Student: <strong>{student.telegram_username ? "@" + student.telegram_username : (student.email || "Google account")}</strong> ({student.name || "—"})</p>
         </div>
         {!result ? (
           <>
@@ -154,7 +154,7 @@ function StudentManagement() {
   var filtered = students.filter(function (s) {
     if (!search.trim()) return true;
     var q = search.toLowerCase();
-    return (s.name || "").toLowerCase().includes(q) || (s.telegram_username || "").toLowerCase().includes(q);
+    return (s.name || "").toLowerCase().includes(q) || (s.telegram_username || "").toLowerCase().includes(q) || (s.email || "").toLowerCase().includes(q);
   });
 
   var th = { padding: "10px 14px", textAlign: "left", fontSize: "11px", fontWeight: "700", color: "#4A524F", textTransform: "uppercase", borderBottom: "1px solid rgba(217,211,195,0.80)", background: "rgba(248,250,252,0.60)", whiteSpace: "nowrap" };
@@ -203,8 +203,8 @@ function StudentManagement() {
                   <tr key={s._id || idx} onMouseEnter={function (e) { e.currentTarget.style.background = "rgba(29,79,71,0.03)"; }} onMouseLeave={function (e) { e.currentTarget.style.background = "transparent"; }}>
                     <td style={Object.assign({}, td, { color: "#8A8F84", fontWeight: "600" })}>{idx + 1}</td>
                     <td style={td}><div style={{ display: "flex", alignItems: "center", gap: "10px" }}><div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "linear-gradient(135deg,#1D4F47,#E3A52B)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "700", fontSize: "13px" }}>{(s.name || "?").charAt(0).toUpperCase()}</div><span style={{ fontWeight: "600" }}>{s.name || "—"}</span></div></td>
-                    <td style={td}><span style={{ fontFamily: "monospace", background: "rgba(29,79,71,0.08)", color: "#1D4F47", padding: "3px 8px", borderRadius: "6px", fontSize: "12px", fontWeight: "600" }}>@{s.telegram_username}</span></td>
-                    <td style={Object.assign({}, td, { color: "#4A524F" })}>{formatDate(s.createdAt)}</td>
+                    <td style={td}>{s.telegram_username ? <span style={{ fontFamily: "monospace", background: "rgba(29,79,71,0.08)", color: "#1D4F47", padding: "3px 8px", borderRadius: "6px", fontSize: "12px", fontWeight: "600" }}>@{s.telegram_username}</span> : <span style={{ color: "#8A8F84", fontSize: "12px" }}>—</span>}{s.google_linked && <div style={{ marginTop: "4px", fontSize: "11px", color: "#2B4C7E", fontWeight: "600" }}>Google{s.email ? " · " + s.email : ""}</div>}</td>
+                    <td style={Object.assign({}, td, { color: "#4A524F" })}>{formatDate(s.joined_at || s.createdAt)}</td>
                     <td style={Object.assign({}, td, { fontWeight: "700" })}>{attempts}</td>
                     <td style={td}><span style={{ display: "inline-block", padding: "3px 10px", borderRadius: "3px", fontSize: "11px", fontWeight: "700", background: active ? "rgba(29,79,71,0.10)" : "rgba(168,30,30,0.08)", color: active ? "#1D4F47" : "#A81E1E", border: "1px solid " + (active ? "rgba(29,79,71,0.22)" : "rgba(168,30,30,0.18)") }}>{active ? "Active" : "Inactive"}</span></td>
                     <td style={Object.assign({}, td, { textAlign: "center" })}><button onClick={function () { setResetSt(s); }} style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "7px 12px", borderRadius: "8px", border: "1.5px solid rgba(227,165,43,0.30)", background: "rgba(227,165,43,0.08)", color: "#7A5408", fontSize: "12px", fontWeight: "700", cursor: "pointer" }}><RefreshCw size={12} /> Reset</button></td>
