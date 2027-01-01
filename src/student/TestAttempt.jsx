@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import api from '../utils/api'
 import { typeLabel } from '../qtags'
+import { getStudentToken, getStudentData, clearStudentSession } from '../utils/studentAuth'
 
 export default function TestAttempt() {
   var params = useParams()
@@ -11,10 +12,17 @@ export default function TestAttempt() {
   var ATTEMPT_KEY = 'ayurthon_attempt_' + token
   var SESSION_KEY = 'ayurthon_session_' + token
 
+  // Logged-in student (Google or username) — test is saved to their account
+  var studentToken  = getStudentToken()
+  var cachedStudent = studentToken ? getStudentData() : {}
+  var [loggedIn, setLoggedIn] = useState(!!(studentToken && cachedStudent && cachedStudent._id))
+  var tokenCfg = loggedIn ? { headers: { 'x-student-token': studentToken } } : undefined
+
   var [stage,    setStage]    = useState('register')
   var [test,     setTest]     = useState(null)
-  var [name,     setName]     = useState('')
-  var [tgUser,   setTgUser]   = useState('')
+  var [name,     setName]     = useState(loggedIn ? (cachedStudent.name || '') : '')
+  var [tgUser,   setTgUser]   = useState(loggedIn ? (cachedStudent.telegram_username || '') : '')
+  var [formError, setFormError] = useState('')
   var [loading,  setLoading]  = useState(true)
   var [error,    setError]    = useState('')
   var [currentQ, setCurrentQ] = useState(0)
@@ -104,12 +112,23 @@ export default function TestAttempt() {
 
   async function handleRegister(e) {
     e.preventDefault()
-    var tg = tgUser.replace('@', '').toLowerCase()
+    setFormError('')
+    var tg = tgUser.replace('@', '').toLowerCase().trim()
 
     // Backend check — re-entry: redirect to existing result instantly
-    if (tg) {
+    if (tg || loggedIn) {
       try {
-        var check = await api.get('/api/results/check/' + token + '/' + tg)
+        var check = await api.get('/api/results/check/' + token + '/' + encodeURIComponent(tg || 'me'), tokenCfg)
+        if (check.data.registered === false) {
+          if (loggedIn) {
+            clearStudentSession()
+            setLoggedIn(false)
+            setFormError('Aapka login session expire ho gaya hai. Dobara login karein, phir test start karein.')
+          } else {
+            setFormError('Yeh Telegram username registered nahi hai. Pehle login / register karein (Google se bhi kar sakte ho), phir test dein.')
+          }
+          return
+        }
         if (check.data.attempted) {
           localStorage.setItem(ATTEMPT_KEY, check.data.result_id)
           // Fetch full result for review
@@ -142,10 +161,10 @@ export default function TestAttempt() {
       var res = await api.post('/api/results/submit', {
         test_token:         token,
         student_name:       sName || name,
-        telegram_username:  (sTg || tgUser).replace('@', ''),
+        telegram_username:  (sTg || tgUser || '').replace('@', ''),
         answers:            currentAnswers || answersRef.current,
         time_taken_seconds: elapsed
-      })
+      }, tokenCfg)
 
       if (res.data.alreadySubmitted) {
         localStorage.removeItem(SESSION_KEY)
@@ -249,17 +268,34 @@ export default function TestAttempt() {
             </div>
           )}
           <form onSubmit={handleRegister}>
-            <div className="form-group">
-              <label className="form-label">आपका नाम *</label>
-              <input className="form-control" placeholder="Pura naam likhein" value={name} onChange={function(e) { setName(e.target.value) }} required />
-            </div>
-            <div className="form-group">
-              <label className="form-label">Telegram Username *</label>
-              <input className="form-control" placeholder="@username" value={tgUser} onChange={function(e) { setTgUser(e.target.value) }} required />
-              <small style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
-                ⚠️ Agar pehle attempt kiya hai to result dikha diya jayega
-              </small>
-            </div>
+            {loggedIn ? (
+              <div style={{ background: 'var(--green-light)', borderRadius: '8px', padding: '12px 14px', marginBottom: '16px', fontSize: '0.88rem' }}>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>Logged in as</div>
+                <div style={{ fontWeight: 700 }}>{name}</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{cachedStudent.telegram_username ? '@' + cachedStudent.telegram_username : (cachedStudent.email || '')}</div>
+              </div>
+            ) : (
+              <>
+                <div style={{ background: '#E8EDF4', borderRadius: '8px', padding: '10px 14px', fontSize: '0.82rem', color: '#2B4C7E', marginBottom: '16px', textAlign: 'center' }}>
+                  Account hai ya Google se judna hai?{' '}
+                  <a href={'/student/login?next=' + encodeURIComponent('/test/' + token)} style={{ color: '#2B4C7E', fontWeight: 700 }}>Login karke test dein →</a>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">आपका नाम *</label>
+                  <input className="form-control" placeholder="Pura naam likhein" value={name} onChange={function(e) { setName(e.target.value) }} required />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Telegram Username *</label>
+                  <input className="form-control" placeholder="@username" value={tgUser} onChange={function(e) { setTgUser(e.target.value) }} required />
+                  <small style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
+                    ⚠️ Agar pehle attempt kiya hai to result dikha diya jayega
+                  </small>
+                </div>
+              </>
+            )}
+            {formError && (
+              <div className="alert alert-error" style={{ marginBottom: '12px' }}>{formError}</div>
+            )}
             <div style={{ background: '#FBF1D9', borderRadius: '8px', padding: '10px 14px', fontSize: '0.82rem', color: '#7A5408', marginBottom: '16px' }}>
               ⚠️ Tab band mat karein — progress save hoti rahegi
             </div>

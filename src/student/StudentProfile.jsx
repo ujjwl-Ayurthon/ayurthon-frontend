@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { useNavigate, Link, useSearchParams } from 'react-router-dom'
 import api from '../utils/api'
 import { getStudentToken, getStudentData, saveStudentSession, clearStudentSession, getInitials } from '../utils/studentAuth'
+import { renderGoogleButton, linkGoogle } from '../utils/googleSignIn'
 
 export default function StudentProfile() {
   var [student,  setStudent]  = useState(getStudentData())
@@ -9,14 +10,44 @@ export default function StudentProfile() {
   var [changing, setChanging] = useState(false)
   var [loading,  setLoading]  = useState(false)
   var [message,  setMessage]  = useState(null)
-  var [form,     setForm]     = useState({ name: '', phone: '', college: '', graduation_year: '' })
+  var [form,     setForm]     = useState({ name: '', telegram_username: '', phone: '', college: '', graduation_year: '' })
   var [pwForm,   setPwForm]   = useState({ old_password: '', new_password: '', confirm: '' })
+  var [searchParams] = useSearchParams()
+  var welcome = searchParams.get('welcome') === '1'
+  var [googleBtnShown, setGoogleBtnShown] = useState(false)
+  var googleLinkRef = useRef(null)
   var navigate = useNavigate()
 
   useEffect(function() {
     if (!getStudentToken()) { navigate('/student/login'); return }
     loadProfile()
+    if (welcome) setEditing(true)
   }, [])
+
+  // "Google account jodein" button for username accounts that aren't linked yet
+  var needsGoogleLink = !!(student && student._id && !student.google_linked)
+  useEffect(function() {
+    if (!needsGoogleLink) return
+    var cancelled = false
+    renderGoogleButton(googleLinkRef.current, handleLinkCredential, { text: 'continue_with' }).then(function(shown) {
+      if (!cancelled) setGoogleBtnShown(!!shown)
+    })
+    return function() { cancelled = true }
+  }, [needsGoogleLink])
+
+  function handleLinkCredential(credential) {
+    setLoading(true)
+    linkGoogle(credential, getStudentToken()).then(function(result) {
+      setLoading(false)
+      if (result.ok && result.data.student) {
+        setStudent(result.data.student)
+        saveStudentSession(getStudentToken(), result.data.student)
+        setMessage({ type: 'success', text: '✅ Google account jud gaya! Ab "Continue with Google" se bhi login kar sakte ho.' })
+      } else {
+        setMessage({ type: 'error', text: (result.data && result.data.error) || 'Google account nahi jud paya' })
+      }
+    })
+  }
 
   async function loadProfile() {
     try {
@@ -24,6 +55,7 @@ export default function StudentProfile() {
       setStudent(res.data.student)
       setForm({
         name:            res.data.student.name            || '',
+        telegram_username: res.data.student.telegram_username || '',
         phone:           res.data.student.phone           || '',
         college:         res.data.student.college         || '',
         graduation_year: res.data.student.graduation_year || ''
@@ -42,6 +74,7 @@ export default function StudentProfile() {
       saveStudentSession(token, res.data.student)
       setEditing(false)
       setMessage({ type: 'success', text: '✅ Profile update ho gaya!' })
+      if (welcome) navigate('/student/profile', { replace: true })
     } catch (err) {
       setMessage({ type: 'error', text: err.response ? err.response.data.error : 'Update failed' })
     } finally { setLoading(false) }
@@ -59,11 +92,14 @@ export default function StudentProfile() {
       }, { headers: { 'x-student-token': getStudentToken() } })
       setChanging(false)
       setPwForm({ old_password: '', new_password: '', confirm: '' })
-      setMessage({ type: 'success', text: '✅ Password change ho gaya!' })
+      setMessage({ type: 'success', text: hasPassword ? '✅ Password change ho gaya!' : '✅ Password set ho gaya!' })
+      loadProfile()
     } catch (err) {
       setMessage({ type: 'error', text: err.response ? err.response.data.error : 'Error' })
     } finally { setLoading(false) }
   }
+
+  var hasPassword = !student || student.has_password !== false
 
   function updatePw(k, v) { setPwForm(function(p) { var n=Object.assign({},p); n[k]=v; return n }) }
   function updateForm(k, v) { setForm(function(p) { var n=Object.assign({},p); n[k]=v; return n }) }
@@ -86,6 +122,15 @@ export default function StudentProfile() {
       </div>
 
       <div style={{ padding: '20px 16px' }}>
+
+        {welcome && (
+          <div style={{ background: 'rgba(29,79,71,0.08)', border: '1px solid rgba(29,79,71,0.25)', borderRadius: '6px', padding: '14px 16px', marginBottom: '16px', color: '#1D4F47', fontSize: '0.88rem', lineHeight: 1.55 }}>
+            <strong>🎉 Account ban gaya!</strong> Apna Telegram username daal dijiye (optional) — leaderboard aur Telegram updates ke liye kaam aata hai.
+            <div style={{ marginTop: '8px' }}>
+              <Link to="/student/dashboard" style={{ color: '#1D4F47', fontWeight: 700 }}>Abhi skip karo → Dashboard</Link>
+            </div>
+          </div>
+        )}
 
         {message && (
           <div style={{
@@ -112,8 +157,13 @@ export default function StudentProfile() {
           </div>
           <div style={{ color: '#141A18', fontWeight: 700, fontSize: '1.1rem' }}>{student ? student.name : ''}</div>
           <div style={{ color: '#6B716B', fontSize: '0.82rem', marginTop: '3px' }}>
-            @{student ? student.telegram_username : ''}
+            {student && student.telegram_username ? '@' + student.telegram_username : (student && student.email ? student.email : '')}
           </div>
+          {student && student.google_linked && (
+            <div style={{ display: 'inline-block', marginTop: '6px', padding: '2px 10px', borderRadius: '999px', background: 'rgba(43,76,126,0.10)', color: '#2B4C7E', fontSize: '0.72rem', fontWeight: 700 }}>
+              Google se login{student.email && student.telegram_username ? ' · ' + student.email : ''}
+            </div>
+          )}
           {student && student.joined_at && (
             <div style={{ color: '#6B716B', fontSize: '0.75rem', marginTop: '4px' }}>
               Joined: {new Date(student.joined_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}
@@ -135,6 +185,11 @@ export default function StudentProfile() {
           {editing ? (
             <>
               <div style={{ marginBottom: '12px' }}><label style={labelStyle}>Full Name</label><input style={inputStyle} value={form.name} onChange={function(e){updateForm('name',e.target.value)}} /></div>
+              <div style={{ marginBottom: '12px' }}>
+                <label style={labelStyle}>Telegram Username {student && student.auth_provider === 'google' ? '(optional)' : ''}</label>
+                <input style={inputStyle} placeholder="@your_username" autoCapitalize="none" spellCheck={false} value={form.telegram_username} onChange={function(e){updateForm('telegram_username',e.target.value)}} />
+                <div style={{ color: '#6B716B', fontSize: '0.72rem', marginTop: '4px' }}>Leaderboard par yahi dikhega. Password se login karne wale isi username se login karte hain.</div>
+              </div>
               <div style={{ marginBottom: '12px' }}><label style={labelStyle}>Phone</label><input style={inputStyle} placeholder="+91 XXXXX XXXXX" value={form.phone} onChange={function(e){updateForm('phone',e.target.value)}} /></div>
               <div style={{ marginBottom: '12px' }}><label style={labelStyle}>College</label><input style={inputStyle} placeholder="e.g. IMS BHU" value={form.college} onChange={function(e){updateForm('college',e.target.value)}} /></div>
               <div style={{ marginBottom: '16px' }}><label style={labelStyle}>Graduation Year</label><input style={inputStyle} placeholder="e.g. 2023" value={form.graduation_year} onChange={function(e){updateForm('graduation_year',e.target.value)}} /></div>
@@ -147,6 +202,7 @@ export default function StudentProfile() {
             </>
           ) : (
             [
+              { label: 'Telegram',        value: student && student.telegram_username ? '@' + student.telegram_username : '' },
               { label: 'Phone',           value: student ? student.phone           : '—' },
               { label: 'College',         value: student ? student.college         : '—' },
               { label: 'Graduation Year', value: student ? student.graduation_year : '—' }
@@ -154,7 +210,7 @@ export default function StudentProfile() {
               return (
                 <div key={item.label} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid #D9D3C3' }}>
                   <span style={{ color: '#6B716B', fontSize: '0.85rem' }}>{item.label}</span>
-                  <span style={{ color: item.value ? 'white' : 'rgba(255,255,255,0.2)', fontSize: '0.85rem', fontWeight: 600 }}>{item.value || 'Not set'}</span>
+                  <span style={{ color: item.value ? '#141A18' : '#8A8F84', fontSize: '0.85rem', fontWeight: 600 }}>{item.value || 'Not set'}</span>
                 </div>
               )
             })
@@ -164,22 +220,31 @@ export default function StudentProfile() {
         {/* Change Password */}
         <div style={{ background: '#FFFFFF', border: '1px solid #D9D3C3', borderRadius: '6px', padding: '18px', marginBottom: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: changing ? '16px' : '0' }}>
-            <span style={{ color: '#141A18', fontWeight: 700, fontSize: '0.95rem' }}>🔒 Password</span>
+            <span style={{ color: '#141A18', fontWeight: 700, fontSize: '0.95rem' }}>{hasPassword ? '🔒 Password' : '🔒 Password set karein (optional)'}</span>
             <button onClick={function(){setChanging(function(p){return !p})}} style={{ background: '#ECE7DA', border: 'none', borderRadius: '8px', padding: '6px 14px', color: '#4A524F', cursor: 'pointer', fontSize: '0.82rem' }}>
-              {changing ? 'Cancel' : 'Change'}
+              {changing ? 'Cancel' : (hasPassword ? 'Change' : 'Set')}
             </button>
           </div>
           {changing && (
             <>
-              <div style={{ marginBottom: '12px' }}><label style={labelStyle}>Current Password</label><input type="password" style={inputStyle} value={pwForm.old_password} onChange={function(e){updatePw('old_password',e.target.value)}} /></div>
+              {hasPassword && <div style={{ marginBottom: '12px' }}><label style={labelStyle}>Current Password</label><input type="password" style={inputStyle} value={pwForm.old_password} onChange={function(e){updatePw('old_password',e.target.value)}} /></div>}
               <div style={{ marginBottom: '12px' }}><label style={labelStyle}>New Password</label><input type="password" style={inputStyle} value={pwForm.new_password} onChange={function(e){updatePw('new_password',e.target.value)}} /></div>
               <div style={{ marginBottom: '14px' }}><label style={labelStyle}>Confirm New Password</label><input type="password" style={inputStyle} value={pwForm.confirm} onChange={function(e){updatePw('confirm',e.target.value)}} /></div>
               <button onClick={changePassword} disabled={loading} style={{ width: '100%', padding: '11px', borderRadius: '8px', border: 'none', background: '#E3A52B', color: '#141A18', fontWeight: 700, cursor: 'pointer' }}>
-                {loading ? '⏳...' : '🔒 Update Password'}
+                {loading ? '⏳...' : (hasPassword ? '🔒 Update Password' : '🔒 Set Password')}
               </button>
             </>
           )}
         </div>
+
+        {/* Link Google (only for accounts not linked yet) */}
+        {needsGoogleLink && (
+          <div style={{ display: googleBtnShown ? 'block' : 'none', background: '#FFFFFF', border: '1px solid #D9D3C3', borderRadius: '6px', padding: '18px', marginBottom: '16px' }}>
+            <div style={{ color: '#141A18', fontWeight: 700, fontSize: '0.95rem', marginBottom: '4px' }}>Google account jodein</div>
+            <div style={{ color: '#6B716B', fontSize: '0.8rem', marginBottom: '12px' }}>Jodne ke baad password yaad rakhne ki zarurat nahi — "Continue with Google" se login ho jayega.</div>
+            <div ref={googleLinkRef} style={{ width: '100%', minHeight: '44px', display: 'flex', justifyContent: 'center' }} />
+          </div>
+        )}
 
         {/* Logout */}
         <button onClick={function(){ clearStudentSession(); navigate('/student/login') }}

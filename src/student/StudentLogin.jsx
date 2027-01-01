@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { BookOpen, Eye, EyeOff, MessageCircle, Mail, X, HelpCircle, Zap, ChevronRight } from "lucide-react";
+import { renderGoogleButton, googleLogin, safeNext } from "../utils/googleSignIn";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CONFIG — change only these two lines if needed
@@ -89,6 +90,11 @@ function HelpWidget() {
 // ─────────────────────────────────────────────────────────────────────────────
 function StudentLogin() {
   var navigate = useNavigate();
+  var searchS = useSearchParams(); var searchParams = searchS[0];
+  var nextPath = safeNext(searchParams.get("next"));
+  var googleRef = useRef(null);
+  var gShowS = useState(false);     var googleShown = gShowS[0]; var setGoogleShown = gShowS[1];
+  var gLoadS = useState(false);     var googleLoading = gLoadS[0]; var setGoogleLoading = gLoadS[1];
   var modeS = useState("login");    var mode = modeS[0]; var setMode = modeS[1];
   var loadS = useState(false);      var loading = loadS[0]; var setLoading = loadS[1];
   var errS  = useState("");         var error = errS[0]; var setError = errS[1];
@@ -109,7 +115,7 @@ function StudentLogin() {
     })
       .then(function(res) {
         if (res.ok) {
-          navigate("/student/dashboard", { replace: true });
+          navigate(nextPath || "/student/dashboard", { replace: true });
         } else {
           // Token invalid — clear and show login form
           try { localStorage.removeItem("ayurthon_student_token"); localStorage.removeItem("student_user"); } catch(e) {}
@@ -121,6 +127,36 @@ function StudentLogin() {
         setCheckingSession(false);
       });
   }, []);
+
+  // "Continue with Google" button — shown once the login form is visible
+  useEffect(function() {
+    if (checkingSession) return;
+    var cancelled = false;
+    renderGoogleButton(googleRef.current, handleGoogleCredential).then(function(shown) {
+      if (!cancelled) setGoogleShown(!!shown);
+    });
+    return function() { cancelled = true; };
+  }, [checkingSession]);
+
+  function handleGoogleCredential(credential) {
+    setGoogleLoading(true); setError("");
+    googleLogin(credential).then(function(result) {
+      setGoogleLoading(false);
+      var token = result.data && result.data.token;
+      if (result.ok && token) {
+        var student = result.data.student || {};
+        saveStudentSession(token, student);
+        if (nextPath) { navigate(nextPath, { replace: true }); return; }
+        if (result.data.is_new && !student.telegram_username) {
+          navigate("/student/profile?welcome=1", { replace: true });
+        } else {
+          navigate("/student/dashboard", { replace: true });
+        }
+      } else {
+        setError((result.data && (result.data.error || result.data.message)) || "Google login nahi ho paya. Dobara try karo.");
+      }
+    });
+  }
 
   // Show spinner while validating existing session
   if (checkingSession) {
@@ -172,7 +208,7 @@ function StudentLogin() {
         var token = extractToken(result.data);
         if (token && token.length > 0) {
           saveStudentSession(token, extractStudentObj(result.data));
-          navigate("/student/dashboard", { replace: true });
+          navigate(nextPath || "/student/dashboard", { replace: true });
         } else {
           var msg = result.data.message || result.data.error || result.data.msg || "";
           if (!msg) {
@@ -216,7 +252,17 @@ function StudentLogin() {
 
           <div style={{ marginBottom: "24px" }}>
             <h1 style={{ fontFamily: "'Eczar',Georgia,serif", fontSize: "22px", fontWeight: "700", color: "#141A18", margin: "0 0 6px" }}>{mode === "login" ? "Welcome back" : "Join Samhita Shots"}</h1>
-            <p style={{ fontSize: "13px", color: "#4A524F", margin: "0" }}>{mode === "login" ? "Apne Telegram username se login karo." : "Free account banao, practice shuru karo."}</p>
+            <p style={{ fontSize: "13px", color: "#4A524F", margin: "0" }}>{mode === "login" ? "Google se ya apne Telegram username se login karo." : "Free account banao, practice shuru karo."}</p>
+          </div>
+
+          <div style={{ display: googleShown ? "block" : "none", marginBottom: "20px" }}>
+            <div ref={googleRef} style={{ width: "100%", minHeight: "44px", display: "flex", justifyContent: "center", opacity: googleLoading ? 0.5 : 1, pointerEvents: googleLoading ? "none" : "auto" }} />
+            {googleLoading && <p style={{ textAlign: "center", fontSize: "12px", color: "#4A524F", margin: "8px 0 0" }}>Google se login ho raha hai...</p>}
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "20px" }}>
+              <div style={{ flex: 1, height: "1px", background: "#D9D3C3" }} />
+              <span style={{ fontSize: "11px", color: "#8A8F84", fontWeight: "600", letterSpacing: "0.5px", textTransform: "uppercase" }}>ya Telegram username se</span>
+              <div style={{ flex: 1, height: "1px", background: "#D9D3C3" }} />
+            </div>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>

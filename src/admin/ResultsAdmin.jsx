@@ -200,7 +200,7 @@ function ResultsAdmin() {
                           <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: medal[rank] || '#F2EEE2', fontWeight: '700', fontSize: '12px' }}>{rank}</span>
                         </td>
                         <td style={td}><strong>{s.name || '—'}</strong></td>
-                        <td style={Object.assign({}, td, { color: '#8A8F84' })}>@{s.telegram_username || '—'}</td>
+                        <td style={Object.assign({}, td, { color: '#8A8F84' })}>{s.telegram_username ? '@' + s.telegram_username : '—'}</td>
                         <td style={td}><strong style={{ color: '#1D4F47' }}>{s.score || 0}/{s.total || 0}</strong></td>
                         <td style={Object.assign({}, td, { color: '#2F7A4D' })}>{s.correct || 0}</td>
                         <td style={Object.assign({}, td, { color: '#A81E1E' })}>{s.incorrect || 0}</td>
@@ -228,7 +228,7 @@ function ResultsAdmin() {
               return (
                 <div key={i} style={{ border: '1px solid #C9C3B2', borderRadius: '8px', marginBottom: '8px', overflow: 'hidden' }}>
                   <div onClick={function() { setExpandedRow(open ? null : i); }} style={{ padding: '12px 16px', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: open ? '#FBF1D9' : 'white' }}>
-                    <div><strong>{s.name || '—'}</strong><span style={{ marginLeft: '10px', color: '#8A8F84', fontSize: '0.9rem' }}>@{s.telegram_username || '—'}</span></div>
+                    <div><strong>{s.name || '—'}</strong>{s.telegram_username && <span style={{ marginLeft: '10px', color: '#8A8F84', fontSize: '0.9rem' }}>@{s.telegram_username}</span>}</div>
                     <div><strong style={{ color: '#1D4F47' }}>{s.score || 0} marks</strong> <span style={{ marginLeft: '8px' }}>{open ? '▲' : '▼'}</span></div>
                   </div>
                   {open && (
