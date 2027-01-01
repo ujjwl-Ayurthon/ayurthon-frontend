@@ -5,7 +5,7 @@
 // Note: Telegram username mein dot (.) allowed nahi hai — sirf a-z, 0-9 aur _ .
 // =============================================================================
 
-var TELEGRAM_USERNAME  = "Ayurthon";      // ✏️ CONFIRM: naye channel ka @username (abhi purana hi rakha hai)
+var TELEGRAM_USERNAME  = "samhitashot";   // Samhita Shots Telegram channel (t.me/samhitashot, confirmed Jan 1, 2027)
 var INSTAGRAM_USERNAME = "samhita.shots"; // Samhita Shots Instagram (confirmed Jan 1, 2027)
 
 var BRAND = {
