@@ -6,7 +6,7 @@
 // =============================================================================
 
 var TELEGRAM_USERNAME  = "Ayurthon";      // ✏️ CONFIRM: naye channel ka @username (abhi purana hi rakha hai)
-var INSTAGRAM_USERNAME = "ayurthon";      // ✏️ CONFIRM: Samhita Shots ka Instagram handle
+var INSTAGRAM_USERNAME = "samhita.shots"; // Samhita Shots Instagram (confirmed Jan 1, 2027)
 
 var BRAND = {
   name:        "Samhita Shots",
