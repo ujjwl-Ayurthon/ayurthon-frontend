@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import api from '../utils/api'
+import { typeLabel } from '../qtags'
 
 export default function ResultPage() {
   var location = useLocation()
@@ -169,14 +170,14 @@ export default function ResultPage() {
           <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Q{num}</span>
           {q && q.type && (
             <span style={{ background: '#E8EDF4', color: '#2B4C7E', fontSize: '0.68rem', padding: '2px 8px', borderRadius: '6px' }}>
-              {q.type.replace(/_/g, ' ')}
+              {typeLabel(q.type)}
             </span>
           )}
         </div>
 
         {q ? (
           <>
-            <p className="deva" style={{ fontSize: '0.95rem', lineHeight: '1.9', marginBottom: '14px', fontWeight: 500, color: '#141A18' }}>
+            <p className="deva" style={{ fontSize: '0.95rem', lineHeight: '1.9', marginBottom: '14px', fontWeight: 500, color: '#141A18', whiteSpace: 'pre-line' }}>
               {q.text}
             </p>
             {q.options && Object.entries(q.options).map(function(entry) {

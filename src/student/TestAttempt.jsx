@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import api from '../utils/api'
+import { typeLabel } from '../qtags'
 
 export default function TestAttempt() {
   var params = useParams()
@@ -299,9 +300,9 @@ export default function TestAttempt() {
         <div className="card" style={{ marginBottom: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
             <span className="badge" style={{ background: 'var(--saffron-light)', color: 'var(--saffron)' }}>Question {currentQ + 1}</span>
-            <span className="badge" style={{ background: '#E8EDF4', color: '#2B4C7E' }}>{q.type ? q.type.replace(/_/g, ' ') : 'mcq'}</span>
+            <span className="badge" style={{ background: '#E8EDF4', color: '#2B4C7E' }}>{typeLabel(q.type)}</span>
           </div>
-          <p className="deva" style={{ fontSize: '1.05rem', lineHeight: '1.9', marginBottom: '20px', fontWeight: 500 }}>{q.text}</p>
+          <p className="deva" style={{ fontSize: '1.05rem', lineHeight: '1.9', marginBottom: '20px', fontWeight: 500, whiteSpace: 'pre-line' }}>{q.text}</p>
           {Object.entries(q.options).map(function(entry) {
             var key = entry[0], val = entry[1]
             var isSelected = answers[q._id] === key

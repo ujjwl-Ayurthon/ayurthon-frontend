@@ -1,12 +1,30 @@
 import { useState, useEffect } from 'react'
 import api from '../utils/api'
+import { QTYPES, DIFFICULTY, QSTATUS, QUSE, QSOURCE, typeLabel } from '../qtags'
+import { readQuestionSheet } from '../utils/sheetReader'
+
+var IMPORT_CHUNK = 500
 
 export default function Upload() {
   var [taxonomy,    setTaxonomy]   = useState(null)
   var [category,    setCategory]   = useState('')
   var [subject,     setSubject]    = useState('')
   var [sthan,       setSthan]      = useState('')
-  var [chapter,     setChapter]    = useState('')
+  var [adhyayaNo,   setAdhyayaNo]  = useState('')
+  var [adhyayaName, setAdhyayaName]= useState('')
+  var [difficulty,  setDifficulty] = useState('medium')
+  var [status,      setStatus]     = useState('draft')
+  var [use,         setUse]        = useState('both')
+  var [source,      setSource]     = useState('notes')
+  var [sourceDetail,setSourceDetail] = useState('')
+
+  // Excel / CSV import
+  var [sheetFile,   setSheetFile]  = useState(null)
+  var [sheetRows,   setSheetRows]  = useState(null)
+  var [sheetName,   setSheetName]  = useState('')
+  var [importBusy,  setImportBusy] = useState(false)
+  var [importResult,setImportResult] = useState(null)
+  var [importSkipDup, setImportSkipDup] = useState(true)
   var [rangeStart,  setRangeStart] = useState('')
   var [rangeEnd,    setRangeEnd]   = useState('')
   var [rawText,     setRawText]    = useState('')
@@ -57,7 +75,13 @@ export default function Upload() {
         category:        category,
         subject:         subject,
         sthan:           sthan,
-        chapter:         chapter,
+        adhyaya_no:      adhyayaNo,
+        adhyaya_name:    adhyayaName,
+        difficulty:      difficulty,
+        status:          status,
+        use:             use,
+        source:          source,
+        source_detail:   sourceDetail,
         range_start:     rangeStart || null,
         range_end:       rangeEnd   || null,
         skip_duplicates: skipDup
@@ -68,6 +92,45 @@ export default function Upload() {
       setMessage({ type: 'error', text: err.response ? err.response.data.error : 'Save error' })
     } finally {
       setSaving(false)
+    }
+  }
+
+  // ── Excel / CSV import ───────────────────────────────────
+  async function pickSheet(e) {
+    var file = e.target.files && e.target.files[0]
+    setSheetFile(file || null); setSheetRows(null); setImportResult(null); setMessage(null)
+    if (!file) return
+    try {
+      var out = await readQuestionSheet(file)
+      setSheetRows(out.rows); setSheetName(out.sheet)
+      if (out.rows.length === 0) setMessage({ type: 'error', text: 'Sheet mein koi question row nahi mili' })
+    } catch (err) {
+      setMessage({ type: 'error', text: err.message || 'File padh nahi paaye' })
+    }
+  }
+
+  async function runImport(dryRun) {
+    if (!sheetRows || sheetRows.length === 0) return
+    if (!dryRun && !confirm(sheetRows.length + ' rows import karni hain?')) return
+    setImportBusy(true); setImportResult(null); setMessage(null)
+    var total = { valid: 0, saved: 0, skipped: 0, errors: [], by_type: {}, dry_run: dryRun, done: 0 }
+    try {
+      for (var i = 0; i < sheetRows.length; i += IMPORT_CHUNK) {
+        var chunk = sheetRows.slice(i, i + IMPORT_CHUNK)
+        var res = await api.post('/api/questions/import', { rows: chunk, dry_run: dryRun, skip_duplicates: importSkipDup })
+        total.valid   += res.data.valid
+        total.saved   += res.data.saved
+        total.skipped += res.data.skipped
+        total.errors   = total.errors.concat(res.data.errors || [])
+        Object.keys(res.data.by_type || {}).forEach(function(t) { total.by_type[t] = (total.by_type[t] || 0) + res.data.by_type[t] })
+        total.done = Math.min(sheetRows.length, i + IMPORT_CHUNK)
+        setImportResult(Object.assign({}, total))
+      }
+      if (!dryRun) setMessage({ type: 'success', text: '✅ ' + total.saved + ' questions import hue' + (total.skipped ? ', ' + total.skipped + ' duplicate skip' : '') })
+    } catch (err) {
+      setMessage({ type: 'error', text: (err.response ? err.response.data.error : 'Import error') + ' (row ' + (total.done + 2) + ' ke aas-paas)' })
+    } finally {
+      setImportBusy(false)
     }
   }
 
@@ -122,7 +185,9 @@ export default function Upload() {
 '5. Reference must be inside Explanation only — never as a separate line\n' +
 '6. Blank line between each question block\n' +
 '7. For Assertion-Reason: use अभिकथन (A) and तर्क (R) format in question text\n' +
-'8. For Match the Following: write columns clearly in question text, options as combinations\n' +
+'8. For Match the Following: write columns as (a), (b)… and (1), (2)… inside the question text (never start a column line with "A." "B."), options as combinations like a-1, b-2\n' +
+'8b. For Statement based: start with "निम्नलिखित कथनों पर विचार करें:" then each statement on its own line as 1., 2., 3.; options like "केवल 1 और 2"\n' +
+'8c. After the Explanation line you may add "Shloka: [exact reference like Ch.Chi.3/36]" and "Type: statement | assertion_reason | match_following | one_answer"\n' +
 '9. Questions must be exam-level, factually accurate, from standard Ayurveda texts\n' +
 '10. Do NOT add any intro, outro, numbering, or metadata outside the format\n\n' +
 'Example:\n\n' +
@@ -178,7 +243,7 @@ export default function Upload() {
 
           <div className="form-group">
             <label className="form-label">Category</label>
-            <select className="form-control" value={category} onChange={function(e) { setCategory(e.target.value); setSubject(''); setSthan(''); setChapter('') }}>
+            <select className="form-control" value={category} onChange={function(e) { setCategory(e.target.value); setSubject(''); setSthan('') }}>
               <option value="">-- Select --</option>
               <option value="samhita">संहिता</option>
               <option value="short_subject">लघु विषय</option>
@@ -189,7 +254,7 @@ export default function Upload() {
           {category && (
             <div className="form-group">
               <label className="form-label">Subject</label>
-              <select className="form-control" value={subject} onChange={function(e) { setSubject(e.target.value); setSthan(''); setChapter('') }}>
+              <select className="form-control" value={subject} onChange={function(e) { setSubject(e.target.value); setSthan('') }}>
                 <option value="">-- Select --</option>
                 {subjects.map(function(s) {
                   var label = taxonomy[category].subjects[s] ? taxonomy[category].subjects[s].label : s
@@ -202,7 +267,7 @@ export default function Upload() {
           {subject && sthans.length > 0 && (
             <div className="form-group">
               <label className="form-label">स्थान / भाग</label>
-              <select className="form-control" value={sthan} onChange={function(e) { setSthan(e.target.value); setChapter('') }}>
+              <select className="form-control" value={sthan} onChange={function(e) { setSthan(e.target.value) }}>
                 <option value="">-- Select --</option>
                 {sthans.map(function(s) {
                   var label = taxonomy[category].subjects[subject].sthan[s] ? taxonomy[category].subjects[subject].sthan[s].label : s
@@ -212,13 +277,53 @@ export default function Upload() {
             </div>
           )}
 
-          {sthan && (
-            <div className="form-group">
-              <label className="form-label">Chapter (optional)</label>
-              <input className="form-control" placeholder="e.g. Ch.1 - Deerghanjivitiya" value={chapter} onChange={function(e) { setChapter(e.target.value) }} />
-              {chapCount > 0 && <small style={{ color: 'var(--text-muted)' }}>Total chapters: {chapCount}</small>}
+          {subject && (
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px' }}>
+              <div className="form-group">
+                <label className="form-label">Adhyaya no.</label>
+                <input type="number" min="1" max={chapCount || undefined} className="form-control" placeholder="3" value={adhyayaNo} onChange={function(e) { setAdhyayaNo(e.target.value) }} />
+                {chapCount > 0 && <small style={{ color: 'var(--text-muted)' }}>Kul adhyaya: {chapCount}</small>}
+              </div>
+              <div className="form-group">
+                <label className="form-label">Adhyaya name</label>
+                <input className="form-control" placeholder="e.g. Jwara Chikitsa" value={adhyayaName} onChange={function(e) { setAdhyayaName(e.target.value) }} />
+              </div>
             </div>
           )}
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div className="form-group">
+              <label className="form-label">Status</label>
+              <select className="form-control" value={status} onChange={function(e) { setStatus(e.target.value) }}>
+                {QSTATUS.map(function(o) { return <option key={o.value} value={o.value}>{o.label}</option> })}
+              </select>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Use</label>
+              <select className="form-control" value={use} onChange={function(e) { setUse(e.target.value) }}>
+                {QUSE.map(function(o) { return <option key={o.value} value={o.value}>{o.label}</option> })}
+              </select>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Difficulty</label>
+              <select className="form-control" value={difficulty} onChange={function(e) { setDifficulty(e.target.value) }}>
+                {DIFFICULTY.map(function(o) { return <option key={o.value} value={o.value}>{o.label}</option> })}
+              </select>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Source</label>
+              <select className="form-control" value={source} onChange={function(e) { setSource(e.target.value) }}>
+                {QSOURCE.map(function(o) { return <option key={o.value} value={o.value}>{o.label}</option> })}
+              </select>
+            </div>
+          </div>
+          <div className="form-group">
+            <label className="form-label">Source detail (optional)</label>
+            <input className="form-control" placeholder="AIAPGET 2023 / book ka naam" value={sourceDetail} onChange={function(e) { setSourceDetail(e.target.value) }} />
+          </div>
+          <small style={{ display: 'block', color: 'var(--text-muted)', marginBottom: '12px' }}>
+            Question ke andar "Type:", "Shloka:", "Difficulty:", "Source:" line likhi ho to woh in defaults se upar maani jayegi.
+          </small>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             <div className="form-group">
@@ -244,7 +349,8 @@ export default function Upload() {
               {category && <span>📁 {category}<br /></span>}
               {subject  && <span>📚 {subject}<br /></span>}
               {sthan    && <span>📖 {sthan}<br /></span>}
-              {chapter  && <span>📄 {chapter}<br /></span>}
+              {adhyayaNo && <span>📄 Adhyaya {adhyayaNo}{adhyayaName ? ' — ' + adhyayaName : ''}<br /></span>}
+              <span>🏷️ {status} · {use} · {difficulty} · {source}<br /></span>
               {rangeStart && rangeEnd && <span>🔢 Range: {rangeStart}–{rangeEnd}</span>}
             </div>
           )}
@@ -276,6 +382,57 @@ export default function Upload() {
         </div>
       </div>
 
+      {/* Excel / CSV import */}
+      <div className="card" style={{ marginTop: '24px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <div className="card-title" style={{ marginBottom: 0 }}>📊 Excel / CSV import</div>
+          <a className="btn btn-outline btn-sm" href="/question-bank-template.xlsx" download="Samhita-Shots-Question-Bank-Template.xlsx">⬇️ Template download</a>
+        </div>
+        <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '8px 0 14px' }}>
+          Template ki "Questions" sheet bharein: granth, sthana, adhyaya, type, difficulty, shloka, status, use — har row ke apne tags. correct = 0/1/2/3 (ya A/B/C/D).
+        </p>
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <input type="file" accept=".xlsx,.csv" className="form-control" style={{ maxWidth: '360px' }} onChange={pickSheet} />
+          <label style={{ fontSize: '0.85rem', cursor: 'pointer', display: 'flex', gap: '6px', alignItems: 'center' }}>
+            <input type="checkbox" checked={importSkipDup} onChange={function(e) { setImportSkipDup(e.target.checked) }} />
+            Duplicate skip karo
+          </label>
+          <button className="btn btn-outline" disabled={importBusy || !sheetRows || sheetRows.length === 0} onClick={function() { runImport(true) }}>
+            {importBusy ? '⏳...' : '🔍 Check'}
+          </button>
+          <button className="btn btn-primary" disabled={importBusy || !sheetRows || sheetRows.length === 0} onClick={function() { runImport(false) }}>
+            {importBusy ? '⏳ Importing...' : '💾 Import' + (sheetRows ? ' (' + sheetRows.length + ' rows)' : '')}
+          </button>
+        </div>
+        {sheetRows && (
+          <div style={{ fontSize: '0.85rem', marginTop: '10px' }}>
+            📄 {sheetFile ? sheetFile.name : ''} → sheet "{sheetName}": <strong>{sheetRows.length}</strong> rows mili
+          </div>
+        )}
+        {importResult && (
+          <div style={{ marginTop: '12px', fontSize: '0.88rem' }}>
+            <div style={{ background: 'var(--saffron-light)', borderRadius: '8px', padding: '10px 12px' }}>
+              {importResult.dry_run ? '🔍 Check: ' : '💾 Import: '}
+              <strong>{importResult.dry_run ? importResult.valid + ' rows theek' : importResult.saved + ' saved'}</strong>
+              {' · '}{importResult.skipped} duplicate skip{' · '}
+              <span style={{ color: importResult.errors.length ? 'var(--error)' : 'inherit' }}>{importResult.errors.length} galat rows</span>
+              {importResult.done < (sheetRows ? sheetRows.length : 0) && <span> · {importResult.done}/{sheetRows.length} processed…</span>}
+              <div style={{ marginTop: '4px', color: 'var(--text-muted)' }}>
+                {QTYPES.map(function(t) { return importResult.by_type[t.value] ? t.label + ': ' + importResult.by_type[t.value] + '  ' : '' }).join('')}
+              </div>
+            </div>
+            {importResult.errors.length > 0 && (
+              <div className="alert alert-error" style={{ marginTop: '10px', maxHeight: '220px', overflowY: 'auto' }}>
+                {importResult.errors.slice(0, 200).map(function(e, i) {
+                  return <div key={i}>Row {e.row}: {e.error}</div>
+                })}
+                {importResult.errors.length > 200 && <div>… aur {importResult.errors.length - 200}</div>}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
       {/* Parse Preview */}
       {parsed && (
         <div className="card" style={{ marginTop: '24px' }}>
@@ -300,9 +457,10 @@ export default function Upload() {
               <div key={i} style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '14px', marginBottom: '10px' }}>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '6px' }}>
                   <span className="badge" style={{ background: '#E8EDF4', color: '#2B4C7E' }}>Q{i + 1}</span>
-                  <span className="badge" style={{ background: '#FBF1D9', color: '#7A5408' }}>{q.type}</span>
+                  <span className="badge" style={{ background: '#FBF1D9', color: '#7A5408' }}>{typeLabel(q.type)}</span>
+                  {q.shloka_ref && <span className="badge" style={{ background: '#EFEBE1', color: '#5B6159' }}>📖 {q.shloka_ref}</span>}
                 </div>
-                <p className="deva" style={{ marginBottom: '8px', fontSize: '0.92rem' }}>{q.text}</p>
+                <p className="deva" style={{ marginBottom: '8px', fontSize: '0.92rem', whiteSpace: 'pre-line' }}>{q.text}</p>
                 {q.options && Object.entries(q.options).map(function(entry) {
                   var k = entry[0], v = entry[1]
                   return (
